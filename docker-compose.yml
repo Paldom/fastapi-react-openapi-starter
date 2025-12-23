@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: dev
+    env_file:
+      - ./.env
+    environment:
+      # In docker, connect to db service hostname
+      DATABASE_URL: postgresql+asyncpg://app:app@db:5432/app
+      SERVE_STATIC: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app/backend
+      - ./openapi:/app/openapi
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    profiles: ["dev"]
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: sh -lc "npm ci && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE_URL: http://localhost:3000/api
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
