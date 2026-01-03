@@ -14,15 +14,16 @@ List the key files you read and relied on:
 
 * `AGENTS.md`
 * `README.md`
+* `/Users/dpal/git/agentic-sdlc-new/agentic-sdlc/tmp-project/specs/001-todo-list/spec.md`
 * `specs/001-todo-list/ui.md`
 
 ## Approach
 
 Explain what you did and why:
 
-* Searched for the spec and supporting plan/tasks files; the spec was not present in this worktree.
-* Expanded the UI alternatives to cover required states, a11y details, component inventories, and tradeoffs.
-* Clarified the recommendation and updated the production UI brief with visual direction guidance for when no design system exists.
+* Verified the todo spec in the base repo and aligned the UI alternatives and production brief to its required flows, validations, and ordering.
+* Removed non-spec features (filters, due dates, notes) and added delete confirmation, length validation, and creation-order rules.
+* Noted the ordering conflict in the status-column alternative and kept the focus list as the recommended direction.
 
 ### Tradeoffs / alternatives considered
 
@@ -32,45 +33,48 @@ Explain what you did and why:
 
 ### Files changed
 
-* `specs/001-todo-list/ui.md` - refined UI alternatives and production brief with explicit states, a11y criteria, and a visual direction fallback.
-* `results.md` - updated paper trail with accurate commands and decisions.
+* `specs/001-todo-list/ui.md` - aligned alternatives and production brief with the spec (validation, ordering, delete confirmation, scope limits).
+* `results.md` - updated paper trail with current commands and decisions.
 
 ### Key diffs / decisions
 
-* Chose a focus list layout as the recommended direction due to simplicity and alignment with a minimal todo list scope.
-* Documented the missing spec and listed assumptions to validate once the spec is available.
+* Kept the focus list layout as the recommended direction due to the spec's creation-order requirement and minimal scope.
+* Removed assumptions and aligned validation, delete confirmation, and empty/error states to the spec.
 
 ## Commands executed
 
 Include exact commands and outcomes:
 
 * `ls` -> pass
-* `rg --files -g 'agents.md' -g 'AGENTS.md' -g '.sdlc/agents.md'` -> pass
-* `cat AGENTS.md` -> pass
-* `cat .specify/memory/design-system.md` -> fail (no such file)
 * `ls specs/001-todo-list` -> pass
-* `rg --files -g 'spec.md' -g 'plan.md' -g 'tasks.md'` -> no matches
+* `rg --files specs/001-todo-list` -> pass
+* `rg --files -g 'spec.md'` -> no matches
 * `cat specs/001-todo-list/ui.md` -> pass
-* `rg --files -g 'specs/**'` -> pass
+* `rg --files -g '*.md' specs` -> pass
+* `rg -n "todo" -S specs` -> pass
 * `cat README.md` -> pass
-* `git status -sb` -> pass
+* `rg -n "todo" -S openapi` -> no matches
+* `rg --files -g 'spec.md' /Users/dpal/git/agentic-sdlc-new/agentic-sdlc/tmp-project` -> pass
+* `cat /Users/dpal/git/agentic-sdlc-new/agentic-sdlc/tmp-project/specs/001-todo-list/spec.md` -> pass
+* `rg -n "filter|title|due date|notes|tag|priority|undo" specs/001-todo-list/ui.md` -> pass
+* `nl -ba specs/001-todo-list/ui.md | sed -n '20,50p'` -> pass
+* `rg -n "Motion" -n specs/001-todo-list/ui.md` -> pass
+* `nl -ba specs/001-todo-list/ui.md | sed -n '52,90p'` -> pass
+* `nl -ba specs/001-todo-list/ui.md | sed -n '100,160p'` -> pass
+* `cat results.md` -> pass
 
 ## Gate results (self-run)
 
 If you ran gates locally, summarize:
 
-* lint: not run (not requested)
-* unit tests: not run (not requested)
-* coverage: not run (not requested)
-* mutation: not run (not requested)
-* schema validation: not run (not requested)
+* No gates configured for this phase.
 
 ## Risks / follow-ups
 
-* Spec file missing in this worktree; validate assumptions against the source spec.
-* If the spec requires richer task metadata, extend the brief with a detail drawer pattern.
+* Ordering direction (newest-first vs oldest-first) should follow backend ordering.
+* If the backend adds metadata later, extend the brief with a detail drawer variant.
 
 ## Notes for reviewers
 
-* Focus on aligning the UI brief with the actual spec once available.
+* Focus on verifying delete-confirmation UX and creation-order behavior against backend responses.
 * No local reproduction steps needed for this documentation-only change.
