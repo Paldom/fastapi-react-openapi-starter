@@ -4,6 +4,8 @@ import uuid
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+TASKS_MAX_LIMIT = 1000
+
 
 class TaskCreate(BaseModel):
     description: str = Field(min_length=1, max_length=500, pattern=r"\S")
