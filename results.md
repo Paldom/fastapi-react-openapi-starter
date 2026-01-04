@@ -1,24 +1,25 @@
-# Schema & Contracts (schema) - Results
+# Implementation (frontend) - Results
 
 ## What I changed
 
-* Added the `Task` SQLAlchemy model and registered it in the model registry.
-* Added Alembic migrations `0002_create_tasks` (tasks table) and `0003_add_task_description_check` (non-empty, trim-aware description constraint).
-* Implemented the tasks feature (schemas, repository, service, router) and mounted `/api/tasks` CRUD endpoints.
-* Tightened `TaskCreate.description` validation to trim and reject whitespace-only values and exported the updated OpenAPI contract to `openapi/openapi.json`.
+* Implemented the ToDo list UI with create, complete, and delete flows, including loading, empty, and error states.
+* Added tasks API hooks, updated routes/nav to surface the ToDo page, and expanded i18n strings.
+* Added UI tests for the ToDo page using MSW-backed handlers.
+* Added a default MSW handler for `/api/tasks` and updated the App test to assert the tasks page as the default route.
 
 ## Commands I ran (and results)
 
-* `make lint`
-  * **Result:** Passed.
+* `npm ci` (in `frontend`)
+  * **Result:** Success.
+* `npm run lint` (in `frontend`)
+  * **Result:** Success.
+* `npm run test:unit` (in `frontend`)
+  * **Result:** Success.
 * `make typecheck`
-  * **Result:** Passed.
+  * **Result:** Success.
 * `make security`
-  * **Result:** Passed (Bandit reported no issues).
-* `make test`
-  * **Result:** Passed (9 tests skipped).
+  * **Result:** Success.
 
 ## Risks / Follow-ups
 
-* Migration `0003_add_task_description_check` will fail if existing tasks contain blank/whitespace descriptions; scrub data before upgrade if needed.
-* Configured gates `schema_lint` and `interface_generate` have no local targets in this worktree, so they could not be run here.
+* Configured gate `schema_lint` has no local target in this worktree.

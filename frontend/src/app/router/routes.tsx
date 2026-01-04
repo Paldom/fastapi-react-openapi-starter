@@ -18,6 +18,14 @@ export const router = createBrowserRouter([
       {
         index: true,
         lazy: async () => {
+          const { TasksPage } = await import('@/features/tasks/pages/TasksPage')
+          return { Component: TasksPage }
+        },
+        errorElement: <AppRouteError />,
+      },
+      {
+        path: 'health',
+        lazy: async () => {
           const { HealthPage } = await import('@/features/health/pages/HealthPage')
           return { Component: HealthPage }
         },

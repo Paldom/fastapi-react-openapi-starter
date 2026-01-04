@@ -3,8 +3,30 @@
     "title": "React Advanced App"
   },
   "nav": {
+    "tasks": "ToDo",
     "health": "Health",
     "users": "Users"
+  },
+  "tasks": {
+    "title": "My ToDo List",
+    "inputLabel": "Task description",
+    "inputPlaceholder": "What do you need to get done?",
+    "add": "Add Task",
+    "adding": "Adding...",
+    "empty": "No tasks yet! What do you need to get done today?",
+    "validation": {
+      "empty": "Task description cannot be empty."
+    },
+    "errors": {
+      "load": "Failed to load tasks. Please check your connection and try again.",
+      "create": "Unable to save task. Please try again.",
+      "update": "Unable to update task. Please try again.",
+      "delete": "Unable to delete task. Please try again."
+    },
+    "aria": {
+      "toggle": "Toggle completion for {{description}}",
+      "delete": "Delete {{description}}"
+    }
   },
   "health": {
     "title": "System health",
@@ -45,6 +67,7 @@
   "common": {
     "loading": "Loading...",
     "error": "An error occurred",
-    "retry": "Retry"
+    "retry": "Retry",
+    "dismiss": "Dismiss"
   }
 }

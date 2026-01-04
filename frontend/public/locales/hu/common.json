@@ -3,8 +3,30 @@
     "title": "React Haladó Alkalmazás"
   },
   "nav": {
+    "tasks": "Teendők",
     "health": "Egészség",
     "users": "Felhasználók"
+  },
+  "tasks": {
+    "title": "Teendőlistám",
+    "inputLabel": "Feladat leírása",
+    "inputPlaceholder": "Mit kell elintézned?",
+    "add": "Feladat hozzáadása",
+    "adding": "Hozzáadás...",
+    "empty": "Még nincs feladat! Mit kell elintézned ma?",
+    "validation": {
+      "empty": "A feladat leírása nem lehet üres."
+    },
+    "errors": {
+      "load": "Nem sikerült betölteni a feladatokat. Ellenőrizd a kapcsolatot és próbáld újra.",
+      "create": "Nem sikerült menteni a feladatot. Kérjük, próbáld újra.",
+      "update": "Nem sikerült frissíteni a feladatot. Kérjük, próbáld újra.",
+      "delete": "Nem sikerült törölni a feladatot. Kérjük, próbáld újra."
+    },
+    "aria": {
+      "toggle": "Készre jelölés váltása: {{description}}",
+      "delete": "Törlés: {{description}}"
+    }
   },
   "health": {
     "title": "Rendszer állapota",
@@ -45,6 +67,7 @@
   "common": {
     "loading": "Betöltés...",
     "error": "Hiba történt",
-    "retry": "Újra"
+    "retry": "Újra",
+    "dismiss": "Bezárás"
   }
 }
