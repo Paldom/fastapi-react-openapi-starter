@@ -14,3 +14,11 @@ The `README.md` has been significantly updated to reflect the final implementati
 ## Justification
 
 These updates collectively ensure that the project's documentation is accurate, comprehensive, and user-friendly. They provide clear instructions for new users, highlight the educational value of the ToDo list as an example, and maintain consistency with the project's development philosophy. The changes aim to reduce friction for developers by offering immediate verification steps and a clear understanding of recent architectural additions.
+
+---
+
+## Further Documentation Refinements
+
+### `specs/001-todo-list/verification.md` Update
+
+A note has been added to `specs/001-todo-list/verification.md` under the "Manual repro steps (UI)" section. This note clarifies that the frontend defaults to API mocks in development and instructs users on how to disable these mocks (`VITE_ENABLE_MOCKS=false`) to interact with the live API. This ensures users can accurately verify the full-stack integration of the ToDo List feature.
