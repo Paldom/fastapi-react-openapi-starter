@@ -10,6 +10,7 @@ FastAPI + React starter with OpenAPI-driven development, comprehensive tooling, 
 - **Quality Gates**: Pre-commit hooks, strict typing (Mypy/TypeScript), security scanning (Bandit)
 - **Testing**: Pytest (backend), Vitest + MSW (frontend), mutation testing (Stryker)
 - **CI/CD**: GitHub Actions with lint, typecheck, security, test, and OpenAPI drift detection
+- **ToDo List**: A simple ToDo list application with create, read, update (mark complete), and delete functionality.
 
 ## Prerequisites
 
@@ -187,6 +188,10 @@ CI will fail if the OpenAPI spec is out of sync.
 | `/api/users` | POST | No | Create user |
 | `/api/users` | GET | Yes | List users (paginated) |
 | `/api/users/{id}` | GET | Yes | Get user by ID |
+| `/api/tasks` | GET | No | List tasks |
+| `/api/tasks` | POST | No | Create a new task |
+| `/api/tasks/{task_id}` | PATCH | No | Update a task (e.g., mark as complete) |
+| `/api/tasks/{task_id}` | DELETE | No | Delete a task |
 
 ## Production Deployment
 
