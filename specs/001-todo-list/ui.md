@@ -8,6 +8,7 @@
 - States: empty list message, loading state, network error with retry.
 - Content: descriptions support special characters/emojis; long text wraps.
 - Persistence: list reflects saved items after refresh; other tabs update on refresh.
+- Data: use API-backed todos once the contract exists; only use a local fallback when explicitly configured.
 - Scope limits: no due dates, priorities, tags, or sharing in this version.
 - Design system: none specified; align with existing frontend patterns (shadcn/ui + Tailwind) unless the spec says otherwise.
 
@@ -90,9 +91,9 @@
   - Conflicts with global creation-order requirement unless the spec allows grouping by status.
   - Less efficient for long lists; more UI chrome for a simple app.
 
-## Recommendation
-- Choose Alternative 1 (Focus list). It fits a minimal todo scope, minimizes interaction cost, and keeps semantics simple for A11y.
-- If the spec requires richer metadata, add a details drawer as an optional enhancement (Alternative 2).
+## Implementation decision (phase: implementation)
+- Use Alternative 1 (Focus list). It fits a minimal todo scope, minimizes interaction cost, and keeps semantics simple for A11y.
+- Data integration is deferred until a Todo API contract exists; a local fallback may be used only when explicitly configured for development/test.
 
 ## Production UI brief (Alternative 1)
 
@@ -120,6 +121,10 @@
 - Edit task: inline edit; Enter saves, Esc cancels; preserve completion status; same validation as add.
 - Complete task: checkbox toggles complete/incomplete; keep creation-date ordering stable.
 - Delete task: menu action opens confirmation dialog; cancel preserves item; confirm removes.
+
+### Data integration
+- UI reads/writes todos via the API once the contract is defined.
+- If the contract is missing, use a temporary local fallback only behind an explicit configuration flag.
 
 ### Component inventory
 - App bar, add input with character counter, list row, checkbox, overflow menu, confirmation dialog, empty state panel, inline banner, skeleton row.
@@ -151,3 +156,4 @@
 ### Risks and open questions
 - Ordering direction (newest-first vs oldest-first) is not specified; follow API ordering.
 - Offline and retry behavior should match backend error responses for create/update/delete.
+- Todo API endpoints are not yet defined in the contract; switch the data source once the OpenAPI spec includes them.

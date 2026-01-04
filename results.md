@@ -4,77 +4,77 @@
 
 ## Problem statement
 
-* Spec: `specs/001-todo-list/spec.md`
-* Phase: `ui - UI Design Alternatives`
-* What the user/system needs: 2-4 UI alternatives with UX detail, select best direction, and produce production UI brief in `specs/001-todo-list/ui.md`.
+* Spec: `specs/001-todo-list/spec.md` (missing); used `specs/001-todo-list/ui.md` as source of truth.
+* Plan/Tasks: `specs/001-todo-list/plan.md` and `specs/001-todo-list/tasks.md` not present.
+* Phase: `implementation`
+* What the user/system needs: Align UI artifacts to implementation, align todos data access to the future API (or defer), and re-run lint/unit/schema gates.
 
 ## Context used
 
 List the key files you read and relied on:
 
-* `AGENTS.md`
-* `README.md`
-* `/Users/dpal/git/agentic-sdlc-new/agentic-sdlc/tmp-project/specs/001-todo-list/spec.md`
 * `specs/001-todo-list/ui.md`
+* `.env.example`
+* `frontend/src/features/todos/data/todoRepository.ts`
+* `frontend/src/features/todos/hooks/use-todos.ts`
+* `frontend/src/features/todos/pages/TodosPage.tsx`
+* `frontend/src/features/todos/pages/TodosPage.test.tsx`
+* `frontend/src/test/setup.ts`
+* `frontend/src/vite-env.d.ts`
 
 ## Approach
 
 Explain what you did and why:
 
-* Verified the todo spec in the base repo and aligned the UI alternatives and production brief to its required flows, validations, and ordering.
-* Removed non-spec features (filters, due dates, notes) and added delete confirmation, length validation, and creation-order rules.
-* Noted the ordering conflict in the status-column alternative and kept the focus list as the recommended direction.
+* Updated the UI alternatives and production brief to record the implementation decision and data integration stance.
+* Refactored todos data access into a repository with an explicit local fallback and an API mode that is deferred until the OpenAPI contract exists; tests pin the local source.
+* Stabilized todos tests by waiting for the initial query to settle; installed frontend deps and reran lint/unit tests.
 
 ### Tradeoffs / alternatives considered
 
-* Split view and kanban-lite layouts provide richer structure but add complexity compared to a single-column list.
+* Kept local storage only as an explicit opt-in fallback (`VITE_TODO_DATA_SOURCE=local`) until todo endpoints are defined in `openapi/openapi.json`.
 
 ## Changes made
 
 ### Files changed
 
-* `specs/001-todo-list/ui.md` - aligned alternatives and production brief with the spec (validation, ordering, delete confirmation, scope limits).
-* `results.md` - updated paper trail with current commands and decisions.
+* `specs/001-todo-list/ui.md` - documented the implementation decision and API deferral notes in the UI brief.
+* `.env.example` - documented `VITE_TODO_DATA_SOURCE` for local fallback runs.
+* `frontend/src/features/todos/data/todoRepository.ts` - added repository abstraction with local storage fallback and deferred API mode.
+* `frontend/src/features/todos/hooks/use-todos.ts` - switched hooks to the repository interface and cache updates.
+* `frontend/src/features/todos/pages/TodosPage.tsx` - stabilized empty list memoization to satisfy lint.
+* `frontend/src/features/todos/pages/TodosPage.test.tsx` - wait for the initial query before interacting with the form.
+* `frontend/src/test/setup.ts` - set test env to use the local todo data source.
+* `frontend/src/vite-env.d.ts` - added `VITE_TODO_DATA_SOURCE` typing.
 
 ### Key diffs / decisions
 
-* Kept the focus list layout as the recommended direction due to the spec's creation-order requirement and minimal scope.
-* Removed assumptions and aligned validation, delete confirmation, and empty/error states to the spec.
+* Recorded the Alternative 1 selection and the implementation-phase data integration plan in the UI spec.
+* Centralized todo data access behind a repository so swapping in a generated API client is straightforward once the contract lands; API is the default unless `VITE_TODO_DATA_SOURCE=local` is set.
 
 ## Commands executed
 
 Include exact commands and outcomes:
 
-* `ls` -> pass
-* `ls specs/001-todo-list` -> pass
-* `rg --files specs/001-todo-list` -> pass
-* `rg --files -g 'spec.md'` -> no matches
-* `cat specs/001-todo-list/ui.md` -> pass
-* `rg --files -g '*.md' specs` -> pass
-* `rg -n "todo" -S specs` -> pass
-* `cat README.md` -> pass
-* `rg -n "todo" -S openapi` -> no matches
-* `rg --files -g 'spec.md' /Users/dpal/git/agentic-sdlc-new/agentic-sdlc/tmp-project` -> pass
-* `cat /Users/dpal/git/agentic-sdlc-new/agentic-sdlc/tmp-project/specs/001-todo-list/spec.md` -> pass
-* `rg -n "filter|title|due date|notes|tag|priority|undo" specs/001-todo-list/ui.md` -> pass
-* `nl -ba specs/001-todo-list/ui.md | sed -n '20,50p'` -> pass
-* `rg -n "Motion" -n specs/001-todo-list/ui.md` -> pass
-* `nl -ba specs/001-todo-list/ui.md | sed -n '52,90p'` -> pass
-* `nl -ba specs/001-todo-list/ui.md | sed -n '100,160p'` -> pass
-* `cat results.md` -> pass
+* `npm ci --prefer-offline --no-audit --no-fund` (frontend) -> pass
+* `npm run lint` (frontend) -> fail (eslint errors in todoRepository/TodosPage)
+* `npm run lint` (frontend) -> pass
+* `npm run test:unit` (frontend) -> fail (TodosPage tests before initial query settled)
+* `npm run test:unit` (frontend) -> pass
 
 ## Gate results (self-run)
 
 If you ran gates locally, summarize:
 
-* No gates configured for this phase.
+* lint -> pass (`npm run lint` in `frontend`)
+* unit_test -> pass (`npm run test:unit` in `frontend`)
+* schema_lint -> not configured in this repo
 
 ## Risks / follow-ups
 
-* Ordering direction (newest-first vs oldest-first) should follow backend ordering.
-* If the backend adds metadata later, extend the brief with a detail drawer variant.
+* Todo API endpoints are still missing from the contract; implement the API repository once OpenAPI is updated.
+* Defaulting to API mode means dev environments should set `VITE_TODO_DATA_SOURCE=local` until the contract exists.
 
 ## Notes for reviewers
 
-* Focus on verifying delete-confirmation UX and creation-order behavior against backend responses.
-* No local reproduction steps needed for this documentation-only change.
+* Toggle `VITE_TODO_DATA_SOURCE=local` only for local/dev until the backend contract exists.

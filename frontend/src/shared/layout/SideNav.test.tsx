@@ -19,6 +19,7 @@ describe('SideNav', () => {
 
     expect(screen.getByText('Health')).toBeInTheDocument()
     expect(screen.getByText('Users')).toBeInTheDocument()
+    expect(screen.getByText('Todos')).toBeInTheDocument()
   })
 
   it('highlights active route', () => {
@@ -35,6 +36,7 @@ describe('SideNav', () => {
 
     expect(screen.queryByText('Health')).not.toBeInTheDocument()
     expect(screen.queryByText('Users')).not.toBeInTheDocument()
+    expect(screen.queryByText('Todos')).not.toBeInTheDocument()
   })
 
   it('highlights users route when active', () => {
@@ -43,5 +45,13 @@ describe('SideNav', () => {
 
     const usersLink = screen.getByRole('link', { name: /users/i })
     expect(usersLink).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('highlights todos route when active', () => {
+    useUIStore.setState({ sidebarCollapsed: false })
+    renderWithRouter('/todos')
+
+    const todosLink = screen.getByRole('link', { name: /todos/i })
+    expect(todosLink).toHaveAttribute('aria-current', 'page')
   })
 })
