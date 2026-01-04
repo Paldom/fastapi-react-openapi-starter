@@ -24,6 +24,7 @@
 
 * Added tests for loading state, persistence after refresh, storage preloads, emoji/special-char descriptions, long description wrapping, whitespace validation, and create failure behavior.
 * Focused on UI-level behavior to mirror acceptance criteria and common failure modes.
+* Re-ran required quality gates and phase gates; restored tracked Stryker temp files to keep the patch clean.
 
 ### Tradeoffs / alternatives considered
 
@@ -34,6 +35,7 @@
 ### Files changed
 
 * `frontend/src/features/todos/pages/TodosPage.test.tsx` - added tests for loading state, persistence/refresh, storage preload, emoji/special chars, long text wrapping, whitespace validation, and create error behavior.
+* No source changes in this pass; regenerated Stryker temp files were restored to match the tracked baseline.
 
 ### Key diffs / decisions
 
@@ -44,12 +46,23 @@
 * `npm run test:unit` (frontend) -> pass
 * `npm run test:coverage` (frontend) -> pass (overall: 89.97% stmts, 79.18% branches, 94.08% funcs, 89.93% lines)
 * `npm run test:mutation` (frontend) -> pass (mutation score 41.01 >= break 30)
+* `make lint` -> pass
+* `make typecheck` -> pass
+* `make security` -> pass
+* `make test` -> pass (9 skipped)
+* `npm run test:unit` (frontend) -> pass (re-run)
+* `npm run test:coverage` (frontend) -> pass (re-run)
+* `npm run test:mutation` (frontend) -> initial run timed out at 120s; re-run with longer timeout passed (mutation score 41.01 >= break 30)
 
 ## Gate results (self-run)
 
 * unit_test -> pass (`npm run test:unit` in `frontend`)
 * coverage -> pass (`npm run test:coverage` in `frontend`)
-* mutation -> pass (`npm run test:mutation` in `frontend`)
+* mutation -> pass (`npm run test:mutation` in `frontend`, second run with longer timeout)
+* lint -> pass (`make lint`)
+* typecheck -> pass (`make typecheck`)
+* security -> pass (`make security`)
+* test -> pass (`make test`)
 
 ## Risks / follow-ups
 
