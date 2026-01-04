@@ -1,3 +1,4 @@
+import { http, HttpResponse } from 'msw'
 import { getAuthMeMockHandler, getAuthTokenMockHandler } from '@/shared/api/generated/auth/auth.msw'
 import { getHealthLiveMockHandler, getHealthReadyMockHandler } from '@/shared/api/generated/health/health.msw'
 import {
@@ -22,6 +23,9 @@ const baseUsersPage: UsersPage = {
 }
 
 export const handlers = [
+  http.get('/api/tasks', () => {
+    return HttpResponse.json([])
+  }),
   getHealthLiveMockHandler({ status: 'ok' }),
   getHealthReadyMockHandler({ status: 'ok' }),
   getAuthTokenMockHandler({ access_token: 'test-token', token_type: 'bearer' }),
