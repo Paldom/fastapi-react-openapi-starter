@@ -1,0 +1,75 @@
+{
+  "app": {
+    "title": "React Advanced App"
+  },
+  "nav": {
+    "health": "Health",
+    "users": "Users",
+    "todos": "Todos"
+  },
+  "health": {
+    "title": "System health",
+    "subtitle": "Live and readiness checks from the API.",
+    "live": "Live",
+    "ready": "Ready",
+    "ok": "OK",
+    "notOk": "Not ready",
+    "error": "Unable to load health status."
+  },
+  "users": {
+    "title": "Users",
+    "subtitle": "Create a user, sign in, and fetch protected data.",
+    "registerTitle": "Create user",
+    "loginTitle": "Sign in",
+    "profileTitle": "Current user",
+    "listTitle": "User list",
+    "email": "Email",
+    "password": "Password",
+    "create": "Create user",
+    "creating": "Creating...",
+    "createSuccess": "User created successfully.",
+    "createError": "Failed to create user. Please try again.",
+    "signIn": "Sign in",
+    "signingIn": "Signing in...",
+    "signOut": "Sign out",
+    "loginError": "Invalid email or password.",
+    "signInPrompt": "Sign in to view this data.",
+    "profileError": "Unable to load user profile.",
+    "listError": "Unable to load users.",
+    "empty": "No users found.",
+    "validation": {
+      "register": "Enter an email and a password with at least 8 characters.",
+      "login": "Enter your email and password."
+    },
+    "currentEmail": "Current user: {{email}}"
+  },
+  "todos": {
+    "title": "Todos",
+    "subtitle": "Capture tasks, keep them in order, and stay focused.",
+    "count": "{{completed}} of {{total}} completed",
+    "addLabel": "Add a task",
+    "addPlaceholder": "Add a task",
+    "add": "Add",
+    "adding": "Adding...",
+    "actions": "Task actions",
+    "editLabel": "Edit task description",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteTitle": "Delete this todo?",
+    "deleteDescription": "This can't be undone.",
+    "deleteConfirm": "Delete",
+    "empty": "No tasks yet. Add your first task to get started.",
+    "error": "Something went wrong. Try again.",
+    "validation": {
+      "empty": "Description can't be empty.",
+      "length": "Keep it under 500 characters."
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry"
+  }
+}

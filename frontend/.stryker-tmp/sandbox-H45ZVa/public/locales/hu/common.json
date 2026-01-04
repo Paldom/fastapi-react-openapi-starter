@@ -1,0 +1,75 @@
+{
+  "app": {
+    "title": "React Haladó Alkalmazás"
+  },
+  "nav": {
+    "health": "Egészség",
+    "users": "Felhasználók",
+    "todos": "Teendők"
+  },
+  "health": {
+    "title": "Rendszer állapota",
+    "subtitle": "Élő és készenléti ellenőrzések az API-ból.",
+    "live": "Élő",
+    "ready": "Kész",
+    "ok": "Rendben",
+    "notOk": "Nem kész",
+    "error": "Nem sikerült betölteni az állapotot."
+  },
+  "users": {
+    "title": "Felhasználók",
+    "subtitle": "Hozz létre felhasználót, jelentkezz be, és töltsd le a védett adatokat.",
+    "registerTitle": "Felhasználó létrehozása",
+    "loginTitle": "Bejelentkezés",
+    "profileTitle": "Aktuális felhasználó",
+    "listTitle": "Felhasználólista",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "create": "Felhasználó létrehozása",
+    "creating": "Létrehozás...",
+    "createSuccess": "Felhasználó sikeresen létrehozva.",
+    "createError": "Nem sikerült létrehozni a felhasználót. Kérjük, próbálja újra.",
+    "signIn": "Bejelentkezés",
+    "signingIn": "Bejelentkezés...",
+    "signOut": "Kijelentkezés",
+    "loginError": "Hibás e-mail vagy jelszó.",
+    "signInPrompt": "Bejelentkezés szükséges az adatok megtekintéséhez.",
+    "profileError": "Nem sikerült betölteni a profilt.",
+    "listError": "Nem sikerült betölteni a felhasználókat.",
+    "empty": "Nincsenek felhasználók.",
+    "validation": {
+      "register": "Adj meg egy e-mail címet és legalább 8 karakteres jelszót.",
+      "login": "Add meg az e-mail címed és a jelszavad."
+    },
+    "currentEmail": "Aktuális felhasználó: {{email}}"
+  },
+  "todos": {
+    "title": "Teendők",
+    "subtitle": "Rögzítsd a feladatokat, tartsd őket sorrendben, és maradj fókuszált.",
+    "count": "{{completed}} / {{total}} kész",
+    "addLabel": "Feladat hozzáadása",
+    "addPlaceholder": "Adj hozzá egy feladatot",
+    "add": "Hozzáadás",
+    "adding": "Hozzáadás...",
+    "actions": "Feladatműveletek",
+    "editLabel": "Feladat leírásának szerkesztése",
+    "edit": "Szerkesztés",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "delete": "Törlés",
+    "deleteTitle": "Törlöd ezt a teendőt?",
+    "deleteDescription": "Ez nem vonható vissza.",
+    "deleteConfirm": "Törlés",
+    "empty": "Még nincs feladat. Add hozzá az első teendőt.",
+    "error": "Valami hiba történt. Próbáld újra.",
+    "validation": {
+      "empty": "A leírás nem lehet üres.",
+      "length": "Legfeljebb 500 karakter lehet."
+    }
+  },
+  "common": {
+    "loading": "Betöltés...",
+    "error": "Hiba történt",
+    "retry": "Újra"
+  }
+}

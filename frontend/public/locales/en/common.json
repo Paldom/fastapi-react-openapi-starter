@@ -4,7 +4,8 @@
   },
   "nav": {
     "health": "Health",
-    "users": "Users"
+    "users": "Users",
+    "todos": "Todos"
   },
   "health": {
     "title": "System health",
@@ -41,6 +42,30 @@
       "login": "Enter your email and password."
     },
     "currentEmail": "Current user: {{email}}"
+  },
+  "todos": {
+    "title": "Todos",
+    "subtitle": "Capture tasks, keep them in order, and stay focused.",
+    "count": "{{completed}} of {{total}} completed",
+    "addLabel": "Add a task",
+    "addPlaceholder": "Add a task",
+    "add": "Add",
+    "adding": "Adding...",
+    "actions": "Task actions",
+    "editLabel": "Edit task description",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteTitle": "Delete this todo?",
+    "deleteDescription": "This can't be undone.",
+    "deleteConfirm": "Delete",
+    "empty": "No tasks yet. Add your first task to get started.",
+    "error": "Something went wrong. Try again.",
+    "validation": {
+      "empty": "Description can't be empty.",
+      "length": "Keep it under 500 characters."
+    }
   },
   "common": {
     "loading": "Loading...",

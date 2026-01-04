@@ -10,6 +10,7 @@ FastAPI + React starter with OpenAPI-driven development, comprehensive tooling, 
 - **Quality Gates**: Pre-commit hooks, strict typing (Mypy/TypeScript), security scanning (Bandit)
 - **Testing**: Pytest (backend), Vitest + MSW (frontend), mutation testing (Stryker)
 - **CI/CD**: GitHub Actions with lint, typecheck, security, test, and OpenAPI drift detection
+- **Todos**: `/todos` UI with local storage when `VITE_TODO_DATA_SOURCE=local` until the API contract exists
 
 ## Prerequisites
 
@@ -57,6 +58,23 @@ npm run dev
 ```
 
 The frontend runs at http://localhost:5173
+
+## Todo List Feature
+
+The `/todos` route is implemented in the frontend (no `/api/todos` endpoints in `openapi/openapi.json` yet). Data comes from a repository that can target:
+
+- `local`: Uses browser `localStorage` (key: `todos-v1`) with `{ id, description, completed, createdAt }` records in creation order.
+- `api`: Placeholder until `/todos` endpoints exist in `openapi/openapi.json`. The list query fails and shows the error banner; add/edit failures surface inline.
+
+The app defaults to `api` mode unless `VITE_TODO_DATA_SOURCE=local` is set, so add it to your frontend environment (for example `frontend/.env`) until the Todo API contract is defined. For Docker Compose dev, `frontend/.env` is mounted into the container, or you can add it to the `frontend` service environment.
+
+### Verify Todo Flow
+
+1. Set `VITE_TODO_DATA_SOURCE=local` in `frontend/.env` (or export it in your shell).
+2. Start the frontend: `cd frontend && npm run dev`
+3. Open http://localhost:5173/todos
+4. Add a task, edit its description, toggle completion, and delete (confirmation required).
+5. Refresh to confirm persistence and that completion toggles keep creation order.
 
 ## Docker Development
 
@@ -186,7 +204,23 @@ CI will fail if the OpenAPI spec is out of sync.
 | `/api/auth/me` | GET | Yes | Current user profile |
 | `/api/users` | POST | No | Create user |
 | `/api/users` | GET | Yes | List users (paginated) |
-| `/api/users/{id}` | GET | Yes | Get user by ID |
+| `/api/users/{user_id}` | GET | Yes | Get user by ID |
+
+## API Notes
+
+- API base path is `/api`; OpenAPI currently includes `/health`, `/auth`, and `/users`.
+- `/todos` endpoints are not yet in the contract, so `VITE_TODO_DATA_SOURCE=api` will reject requests. Keep `VITE_TODO_DATA_SOURCE=local` until the API is defined.
+
+## Migration Notes
+
+- No database migrations for todos. The feature stores data in browser `localStorage` under `todos-v1`.
+- To reset local todo data, remove the `todos-v1` entry in browser storage (or set it to `[]` if you hit the error banner on load due to invalid JSON).
+
+## What Changed + Why
+
+- Added a Todos page at `/todos` with inline add/edit, completion toggles, delete confirmation, and loading/empty/error states to match the UI spec.
+- Data source is controlled by `VITE_TODO_DATA_SOURCE`; `local` uses browser storage and preserves creation order because `/todos` endpoints are not yet defined in OpenAPI.
+- Validation trims input, requires a description, and enforces the 500 character limit with inline errors.
 
 ## Production Deployment
 

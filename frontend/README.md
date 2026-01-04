@@ -35,6 +35,11 @@ src/
 │   │   ├── components/           # Feature components
 │   │   ├── hooks/                # Feature wrappers for Orval hooks
 │   │   └── pages/                # Feature pages
+│   ├── todos/
+│   │   ├── components/           # Todo UI components
+│   │   ├── data/                 # Todo data repository (local/API switch)
+│   │   ├── hooks/                # Todo query/mutation hooks
+│   │   └── pages/                # Todos page
 │   └── users/
 │       ├── hooks/                # Feature wrappers for Orval hooks
 │       └── pages/                # User pages
@@ -168,12 +173,15 @@ After backend contract changes:
 
 ## Environment Variables
 
-Create a `.env` file in the root directory:
+Create a `.env` file in the `frontend/` directory (or export these variables in your shell):
 
 ```env
 VITE_API_BASE_URL=http://localhost:3000/api
 VITE_ENABLE_MOCKS=true
+VITE_TODO_DATA_SOURCE=local
 ```
+
+`VITE_TODO_DATA_SOURCE` supports `local` (uses browser storage key `todos-v1`) or `api` (placeholder until `/todos` endpoints exist in `openapi/openapi.json`). If you omit it, the app defaults to `api`, so keep it set to `local` until the contract lands.
 
 ## Code Quality Standards
 
