@@ -7,7 +7,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from fastapi_react_openapi_starter.core.schemas import ErrorResponse
 from fastapi_react_openapi_starter.db.database import get_session
-from fastapi_react_openapi_starter.features.tasks.schemas import TaskCreate, TaskRead, TaskUpdate
+from fastapi_react_openapi_starter.features.tasks.schemas import (
+    TASKS_MAX_LIMIT,
+    TaskCreate,
+    TaskRead,
+    TaskUpdate,
+)
 from fastapi_react_openapi_starter.features.tasks.service import TaskService
 
 router = APIRouter()
@@ -32,7 +37,7 @@ async def create_task(
     operation_id="tasks_list",
 )
 async def list_tasks(
-    limit: int | None = Query(default=None, ge=1, le=1000),
+    limit: int | None = Query(default=None, ge=1, le=TASKS_MAX_LIMIT),
     offset: int = Query(default=0, ge=0),
     session: AsyncSession = Depends(get_session),
 ) -> list[TaskRead]:

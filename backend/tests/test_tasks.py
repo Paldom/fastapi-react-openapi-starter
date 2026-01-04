@@ -6,6 +6,7 @@ from httpx import AsyncClient
 
 from fastapi_react_openapi_starter.db.database import db
 from fastapi_react_openapi_starter.features.tasks.repository import TaskRepository
+from fastapi_react_openapi_starter.features.tasks.schemas import TASKS_MAX_LIMIT
 
 
 async def test_create_and_list_tasks_in_order(client: AsyncClient) -> None:
@@ -104,5 +105,5 @@ async def test_list_tasks_limit_and_offset(client: AsyncClient) -> None:
 
 
 async def test_list_tasks_rejects_limit_above_max(client: AsyncClient) -> None:
-    res = await client.get("/api/tasks", params={"limit": 1001})
+    res = await client.get("/api/tasks", params={"limit": TASKS_MAX_LIMIT + 1})
     assert res.status_code == 422, res.text
