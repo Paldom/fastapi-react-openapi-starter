@@ -1,25 +1,21 @@
-# Implementation (frontend) - Results
+# Testing & Coverage - Results
 
 ## What I changed
 
-* Implemented the ToDo list UI with create, complete, and delete flows, including loading, empty, and error states.
-* Added tasks API hooks, updated routes/nav to surface the ToDo page, and expanded i18n strings.
-* Added UI tests for the ToDo page using MSW-backed handlers.
-* Added a default MSW handler for `/api/tasks` and updated the App test to assert the tasks page as the default route.
+* Added backend task tests for persistence across sessions plus list pagination and limit validation.
+* Added TasksPage tests for API-provided ordering and trimmed input submission.
+* Added a ToDo list verification plan at `specs/001-todo-list/verification.md`.
 
 ## Commands I ran (and results)
 
-* `npm ci` (in `frontend`)
-  * **Result:** Success.
-* `npm run lint` (in `frontend`)
-  * **Result:** Success.
-* `npm run test:unit` (in `frontend`)
-  * **Result:** Success.
-* `make typecheck`
-  * **Result:** Success.
-* `make security`
-  * **Result:** Success.
+* `make test`
+  * **Result:** Skipped (18 skipped; Postgres not available).
+* `npm run test:coverage` (in `frontend`)
+  * **Result:** Failed (EPERM writing Vite temp file under shared `node_modules`).
+* `npm run test:mutation` (in `frontend`)
+  * **Result:** Failed (`stryker` not found).
 
 ## Risks / Follow-ups
 
-* Configured gate `schema_lint` has no local target in this worktree.
+* Backend tests require a running Postgres instance (`make dev-db` or `DATABASE_URL`).
+* Frontend coverage/mutation need writable Vite temp output and installed Node dependencies.

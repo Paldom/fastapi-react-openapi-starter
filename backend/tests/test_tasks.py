@@ -1,6 +1,11 @@
 from __future__ import annotations
 
+import uuid
+
 from httpx import AsyncClient
+
+from fastapi_react_openapi_starter.db.database import db
+from fastapi_react_openapi_starter.features.tasks.repository import TaskRepository
 
 
 async def test_create_and_list_tasks_in_order(client: AsyncClient) -> None:
@@ -49,4 +54,55 @@ async def test_delete_task(client: AsyncClient) -> None:
 
 async def test_reject_empty_task_description(client: AsyncClient) -> None:
     res = await client.post("/api/tasks", json={"description": "   "})
+    assert res.status_code == 422, res.text
+
+
+async def test_update_task_not_found_returns_error(client: AsyncClient) -> None:
+    missing_id = str(uuid.uuid4())
+
+    res = await client.patch(f"/api/tasks/{missing_id}", json={"completed": True})
+    assert res.status_code == 404, res.text
+
+    payload = res.json()
+    assert payload["error"]["code"] == "task_not_found"
+
+
+async def test_delete_task_not_found_returns_error(client: AsyncClient) -> None:
+    missing_id = str(uuid.uuid4())
+
+    res = await client.delete(f"/api/tasks/{missing_id}")
+    assert res.status_code == 404, res.text
+
+    payload = res.json()
+    assert payload["error"]["code"] == "task_not_found"
+
+
+async def test_tasks_persist_across_sessions(client: AsyncClient) -> None:
+    create_res = await client.post("/api/tasks", json={"description": "Review docs"})
+    assert create_res.status_code == 201, create_res.text
+    task_id = uuid.UUID(create_res.json()["id"])
+
+    async with db.sessionmaker() as session:
+        repo = TaskRepository(session)
+        task = await repo.get_by_id(task_id)
+
+    assert task is not None
+    assert task.description == "Review docs"
+    assert task.completed is False
+
+
+async def test_list_tasks_limit_and_offset(client: AsyncClient) -> None:
+    for index in range(1, 5):
+        res = await client.post("/api/tasks", json={"description": f"Task {index}"})
+        assert res.status_code == 201, res.text
+
+    list_res = await client.get("/api/tasks", params={"limit": 2, "offset": 1})
+    assert list_res.status_code == 200, list_res.text
+
+    tasks = list_res.json()
+    assert [task["description"] for task in tasks] == ["Task 2", "Task 3"]
+
+
+async def test_list_tasks_rejects_limit_above_max(client: AsyncClient) -> None:
+    res = await client.get("/api/tasks", params={"limit": 1001})
     assert res.status_code == 422, res.text
