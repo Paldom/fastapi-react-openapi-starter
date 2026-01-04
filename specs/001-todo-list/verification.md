@@ -7,6 +7,8 @@
 
 ## Manual repro steps (UI)
 
+*Note: The frontend defaults to API mocks in development. To hit the live API, set the environment variable `VITE_ENABLE_MOCKS=false` when starting the frontend (e.g., `VITE_ENABLE_MOCKS=false npm run dev`).*
+
 1. Start Postgres: `make dev-db`.
 2. Run migrations: `make migrate-up`.
 3. Start API: `make dev-api`.
