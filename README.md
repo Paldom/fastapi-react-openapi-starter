@@ -10,6 +10,7 @@ FastAPI + React starter with OpenAPI-driven development, comprehensive tooling, 
 - **Quality Gates**: Pre-commit hooks, strict typing (Mypy/TypeScript), security scanning (Bandit)
 - **Testing**: Pytest (backend), Vitest + MSW (frontend), mutation testing (Stryker)
 - **CI/CD**: GitHub Actions with lint, typecheck, security, test, and OpenAPI drift detection
+- **ToDo List**: A fully functional example application showcasing create, read, update (mark complete), and delete (CRUD) operations for tasks, demonstrating both backend and frontend integration.
 
 ## Prerequisites
 
@@ -41,6 +42,7 @@ pip install -e "backend[dev]"
 
 # Run migrations
 make migrate-up
+# Note: This will apply all pending migrations, including those for new features like the ToDo list.
 
 # Start API server
 make dev-api
@@ -57,6 +59,16 @@ npm run dev
 ```
 
 The frontend runs at http://localhost:5173
+
+### 5. Verify the ToDo List Feature
+
+After the frontend starts, navigate to `http://localhost:5173`. You should see the application running. Look for the "ToDo List" section, where you can:
+
+*   Add new tasks by typing into the input field and pressing Enter or clicking "Add Task".
+*   Mark tasks as complete by clicking the checkbox next to them.
+*   Delete tasks by clicking the delete icon (e.g., trash can) next to the task.
+
+This confirms the basic CRUD functionality of the ToDo list is working.
 
 ## Docker Development
 
@@ -187,6 +199,10 @@ CI will fail if the OpenAPI spec is out of sync.
 | `/api/users` | POST | No | Create user |
 | `/api/users` | GET | Yes | List users (paginated) |
 | `/api/users/{id}` | GET | Yes | Get user by ID |
+| `/api/tasks` | GET | No | List tasks |
+| `/api/tasks` | POST | No | Create a new task |
+| `/api/tasks/{task_id}` | PATCH | No | Update a task (e.g., mark as complete) |
+| `/api/tasks/{task_id}` | DELETE | No | Delete a task |
 
 ## Production Deployment
 
@@ -206,3 +222,13 @@ docker run -p 3000:3000 -e JWT_SECRET=your-secret -e ENV=prod app
 ## License
 
 MIT
+
+## What Changed + Why
+
+This update introduces a comprehensive ToDo list feature, serving as a practical example of full-stack integration within the FastAPI-React-OpenAPI starter. It demonstrates:
+
+*   **Backend CRUD Operations**: Implementation of create, read, update (mark complete), and delete functionalities for tasks using FastAPI, SQLAlchemy, and a clean service/repository pattern.
+*   **Frontend Interaction**: Integration with the backend API from the React frontend, utilizing TanStack Query for data fetching and state management, showcasing effective client-server communication.
+*   **OpenAPI-Driven Development**: Reinforces the contract-first approach, where the OpenAPI specification drives both backend API implementation and frontend client generation.
+
+This feature provides a tangible use case for many of the starter's core technologies and patterns, offering a clear guide for developers looking to build similar functionalities.

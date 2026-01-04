@@ -68,7 +68,7 @@ async def lifespan_wrapper(settings: Settings) -> AsyncIterator[None]:
         yield
     finally:
         async with db.sessionmaker() as session:
-            await session.execute(text("TRUNCATE TABLE users RESTART IDENTITY CASCADE"))
+            await session.execute(text("TRUNCATE TABLE tasks, users RESTART IDENTITY CASCADE"))
             await session.commit()
         await db.dispose()
 
