@@ -4,77 +4,57 @@
 
 ## Problem statement
 
-* Spec: `specs/001-todo-list/spec.md` (missing); used `specs/001-todo-list/ui.md` as source of truth.
+* Spec: `specs/001-todo-list/spec.md` (missing); used `specs/001-todo-list/ui.md` for acceptance criteria.
 * Plan/Tasks: `specs/001-todo-list/plan.md` and `specs/001-todo-list/tasks.md` not present.
-* Phase: `implementation`
-* What the user/system needs: Align UI artifacts to implementation, align todos data access to the future API (or defer), and re-run lint/unit/schema gates.
+* Phase: testing/coverage.
+* What the user/system needs: add/expand unit tests for todo list acceptance criteria, edge cases, and failure modes.
 
 ## Context used
 
-List the key files you read and relied on:
-
 * `specs/001-todo-list/ui.md`
-* `.env.example`
-* `frontend/src/features/todos/data/todoRepository.ts`
-* `frontend/src/features/todos/hooks/use-todos.ts`
 * `frontend/src/features/todos/pages/TodosPage.tsx`
 * `frontend/src/features/todos/pages/TodosPage.test.tsx`
+* `frontend/src/features/todos/data/todoRepository.ts`
+* `frontend/src/features/todos/hooks/use-todos.ts`
 * `frontend/src/test/setup.ts`
-* `frontend/src/vite-env.d.ts`
+* `frontend/package.json`
+* `frontend/stryker.config.json`
 
 ## Approach
 
-Explain what you did and why:
-
-* Updated the UI alternatives and production brief to record the implementation decision and data integration stance.
-* Refactored todos data access into a repository with an explicit local fallback and an API mode that is deferred until the OpenAPI contract exists; tests pin the local source.
-* Stabilized todos tests by waiting for the initial query to settle; installed frontend deps and reran lint/unit tests.
+* Added tests for loading state, persistence after refresh, storage preloads, emoji/special-char descriptions, long description wrapping, whitespace validation, and create failure behavior.
+* Focused on UI-level behavior to mirror acceptance criteria and common failure modes.
 
 ### Tradeoffs / alternatives considered
 
-* Kept local storage only as an explicit opt-in fallback (`VITE_TODO_DATA_SOURCE=local`) until todo endpoints are defined in `openapi/openapi.json`.
+* Did not add API contract tests since `/todos` endpoints are not defined; coverage sticks to the local-storage fallback path.
 
 ## Changes made
 
 ### Files changed
 
-* `specs/001-todo-list/ui.md` - documented the implementation decision and API deferral notes in the UI brief.
-* `.env.example` - documented `VITE_TODO_DATA_SOURCE` for local fallback runs.
-* `frontend/src/features/todos/data/todoRepository.ts` - added repository abstraction with local storage fallback and deferred API mode.
-* `frontend/src/features/todos/hooks/use-todos.ts` - switched hooks to the repository interface and cache updates.
-* `frontend/src/features/todos/pages/TodosPage.tsx` - stabilized empty list memoization to satisfy lint.
-* `frontend/src/features/todos/pages/TodosPage.test.tsx` - wait for the initial query before interacting with the form.
-* `frontend/src/test/setup.ts` - set test env to use the local todo data source.
-* `frontend/src/vite-env.d.ts` - added `VITE_TODO_DATA_SOURCE` typing.
+* `frontend/src/features/todos/pages/TodosPage.test.tsx` - added tests for loading state, persistence/refresh, storage preload, emoji/special chars, long text wrapping, whitespace validation, and create error behavior.
 
 ### Key diffs / decisions
 
-* Recorded the Alternative 1 selection and the implementation-phase data integration plan in the UI spec.
-* Centralized todo data access behind a repository so swapping in a generated API client is straightforward once the contract lands; API is the default unless `VITE_TODO_DATA_SOURCE=local` is set.
+* Used localStorage setup and component re-mounts to simulate refresh and cross-tab persistence.
 
 ## Commands executed
 
-Include exact commands and outcomes:
-
-* `npm ci --prefer-offline --no-audit --no-fund` (frontend) -> pass
-* `npm run lint` (frontend) -> fail (eslint errors in todoRepository/TodosPage)
-* `npm run lint` (frontend) -> pass
-* `npm run test:unit` (frontend) -> fail (TodosPage tests before initial query settled)
 * `npm run test:unit` (frontend) -> pass
+* `npm run test:coverage` (frontend) -> pass (overall: 89.97% stmts, 79.18% branches, 94.08% funcs, 89.93% lines)
+* `npm run test:mutation` (frontend) -> pass (mutation score 41.01 >= break 30)
 
 ## Gate results (self-run)
 
-If you ran gates locally, summarize:
-
-* lint -> pass (`npm run lint` in `frontend`)
 * unit_test -> pass (`npm run test:unit` in `frontend`)
-* schema_lint -> not configured in this repo
+* coverage -> pass (`npm run test:coverage` in `frontend`)
+* mutation -> pass (`npm run test:mutation` in `frontend`)
 
 ## Risks / follow-ups
 
-* Todo API endpoints are still missing from the contract; implement the API repository once OpenAPI is updated.
-* Defaulting to API mode means dev environments should set `VITE_TODO_DATA_SOURCE=local` until the contract exists.
+* Mutation score is above break but still moderate; more targeted tests could improve survival rate outside the todo feature.
 
 ## Notes for reviewers
 
-* Toggle `VITE_TODO_DATA_SOURCE=local` only for local/dev until the backend contract exists.
+* `specs/001-todo-list/spec.md` is missing in this worktree; tests align with `ui.md` acceptance criteria.
