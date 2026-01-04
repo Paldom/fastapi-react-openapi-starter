@@ -17,6 +17,7 @@ describe('SideNav', () => {
     useUIStore.setState({ sidebarCollapsed: false })
     renderWithRouter()
 
+    expect(screen.getByText('ToDo')).toBeInTheDocument()
     expect(screen.getByText('Health')).toBeInTheDocument()
     expect(screen.getByText('Users')).toBeInTheDocument()
   })
@@ -25,14 +26,15 @@ describe('SideNav', () => {
     useUIStore.setState({ sidebarCollapsed: false })
     renderWithRouter('/')
 
-    const healthLink = screen.getByRole('link', { name: /health/i })
-    expect(healthLink).toHaveAttribute('aria-current', 'page')
+    const tasksLink = screen.getByRole('link', { name: /todo/i })
+    expect(tasksLink).toHaveAttribute('aria-current', 'page')
   })
 
   it('hides labels when collapsed', () => {
     useUIStore.setState({ sidebarCollapsed: true })
     renderWithRouter()
 
+    expect(screen.queryByText('ToDo')).not.toBeInTheDocument()
     expect(screen.queryByText('Health')).not.toBeInTheDocument()
     expect(screen.queryByText('Users')).not.toBeInTheDocument()
   })

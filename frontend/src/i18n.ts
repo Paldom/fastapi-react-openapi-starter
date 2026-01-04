@@ -38,7 +38,28 @@ export const resources = {
   en: {
     common: {
       app: { title: '' },
-      nav: { health: '', users: '' },
+      nav: { tasks: '', health: '', users: '' },
+      tasks: {
+        title: '',
+        inputLabel: '',
+        inputPlaceholder: '',
+        add: '',
+        adding: '',
+        empty: '',
+        validation: {
+          empty: '',
+        },
+        errors: {
+          load: '',
+          create: '',
+          update: '',
+          delete: '',
+        },
+        aria: {
+          toggle: '',
+          delete: '',
+        },
+      },
       health: {
         title: '',
         subtitle: '',
@@ -79,6 +100,7 @@ export const resources = {
         loading: '',
         error: '',
         retry: '',
+        dismiss: '',
       },
     },
   },

@@ -1,6 +1,6 @@
 import { memo } from 'react'
 import { NavLink } from 'react-router-dom'
-import { Activity, Users } from 'lucide-react'
+import { Activity, ListChecks, Users } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import { useUIStore } from '@/shared/store/ui'
@@ -10,7 +10,8 @@ export const SideNav = memo(() => {
   const sidebarCollapsed = useUIStore((state) => state.sidebarCollapsed)
 
   const navItems = [
-    { to: '/', label: t('nav.health'), icon: Activity },
+    { to: '/', label: t('nav.tasks'), icon: ListChecks },
+    { to: '/health', label: t('nav.health'), icon: Activity },
     { to: '/users', label: t('nav.users'), icon: Users },
   ] as const
 
