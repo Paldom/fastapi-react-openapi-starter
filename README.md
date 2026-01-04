@@ -61,10 +61,10 @@ The frontend runs at http://localhost:5173
 
 ## Todo List Feature
 
-The `/todos` route is implemented in the frontend. Data comes from a repository that can target:
+The `/todos` route is implemented in the frontend (no `/api/todos` endpoints in `openapi/openapi.json` yet). Data comes from a repository that can target:
 
 - `local`: Uses browser `localStorage` (key: `todos-v1`) with `{ id, description, completed, createdAt }` records in creation order.
-- `api`: Placeholder until `/todos` endpoints exist in `openapi/openapi.json` (requests reject and surface the error banner).
+- `api`: Placeholder until `/todos` endpoints exist in `openapi/openapi.json`. The list query fails and shows the error banner; add/edit failures surface inline.
 
 The app defaults to `api` mode unless `VITE_TODO_DATA_SOURCE=local` is set, so add it to your frontend environment (for example `frontend/.env`) until the Todo API contract is defined. For Docker Compose dev, `frontend/.env` is mounted into the container, or you can add it to the `frontend` service environment.
 
@@ -214,7 +214,7 @@ CI will fail if the OpenAPI spec is out of sync.
 ## Migration Notes
 
 - No database migrations for todos. The feature stores data in browser `localStorage` under `todos-v1`.
-- To reset local todo data, remove the `todos-v1` entry in browser storage (or set it to `[]` if you hit the error banner on load).
+- To reset local todo data, remove the `todos-v1` entry in browser storage (or set it to `[]` if you hit the error banner on load due to invalid JSON).
 
 ## What Changed + Why
 

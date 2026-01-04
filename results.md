@@ -22,9 +22,9 @@
 
 ## Approach
 
-* Audited the todo UI and repository behavior to document data source defaults, validation, and persistence details.
-* Updated root and frontend READMEs with clearer run/verify guidance, API notes, migration notes, and change rationale.
-* Kept documentation aligned with the OpenAPI contract (no `/todos` endpoints yet).
+* Re-checked todo data source defaults, error handling, and `/todos` availability against the frontend code and OpenAPI.
+* Adjusted README wording to align error banner behavior and frontend-only routing details.
+* Ran the full backend quality gates per policy.
 
 ### Tradeoffs / alternatives considered
 
@@ -34,20 +34,26 @@
 
 ### Files changed
 
-* `README.md` - clarified todo data source defaults, verify steps, API notes, migration notes, and the change rationale.
-* `frontend/README.md` - corrected `.env` location guidance and clarified `VITE_TODO_DATA_SOURCE` default behavior.
+* `README.md` - clarified frontend-only `/todos` availability and error banner behavior for the API placeholder.
+* `results.md` - recorded updated gate runs and documentation adjustments.
 
 ### Key diffs / decisions
 
-* Documented that todo data source defaults to `api` unless `VITE_TODO_DATA_SOURCE=local` is set, and added recovery guidance for the local storage error banner.
+* Specified that the error banner is tied to the list query while add/edit failures surface inline.
 
 ## Commands executed
 
-* No build or test commands executed for this documentation update.
+* `make lint`
+* `make typecheck`
+* `make security`
+* `make test`
 
 ## Gate results (self-run)
 
-* Not run (docs-only changes).
+* `make lint` - pass
+* `make typecheck` - pass
+* `make security` - pass
+* `make test` - pass (9 skipped)
 
 ## Risks / follow-ups
 
