@@ -15,6 +15,7 @@ import {
 import type { Todo } from '../types'
 
 const getCheckboxId = (id: string) => `todo-checkbox-${id}`
+const EMPTY_TODOS: Todo[] = []
 const scheduleFocus = (callback: () => void) => {
   if (typeof window === 'undefined') {
     return
@@ -51,7 +52,7 @@ export function TodosPage() {
   const updateMutation = useTodoUpdateMutation()
   const deleteMutation = useTodoDeleteMutation()
 
-  const todos = todosQuery.data ?? []
+  const todos = todosQuery.data ?? EMPTY_TODOS
   const totalCount = todos.length
   const completedCount = useMemo(
     () => todos.filter((todo) => todo.completed).length,

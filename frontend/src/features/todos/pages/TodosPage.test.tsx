@@ -19,6 +19,18 @@ function renderTodosPage() {
   )
 }
 
+async function waitForTodoFormReady() {
+  const input = await screen.findByPlaceholderText('Add a task')
+  const button = screen.getByRole('button', { name: /add/i })
+
+  await waitFor(() => {
+    expect(input).toBeEnabled()
+    expect(button).toBeEnabled()
+  })
+
+  return { input, button }
+}
+
 describe('TodosPage', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -38,9 +50,9 @@ describe('TodosPage', () => {
     const user = userEvent.setup()
     renderTodosPage()
 
-    const input = await screen.findByPlaceholderText('Add a task')
+    const { input, button } = await waitForTodoFormReady()
     await user.type(input, 'Buy milk')
-    await user.click(screen.getByRole('button', { name: /add/i }))
+    await user.click(button)
 
     await waitFor(() => {
       expect(screen.getByText('Buy milk')).toBeInTheDocument()
@@ -51,7 +63,8 @@ describe('TodosPage', () => {
     const user = userEvent.setup()
     renderTodosPage()
 
-    await user.click(await screen.findByRole('button', { name: /add/i }))
+    const { button } = await waitForTodoFormReady()
+    await user.click(button)
 
     expect(
       screen.getByText("Description can't be empty.")
@@ -62,9 +75,9 @@ describe('TodosPage', () => {
     const user = userEvent.setup()
     renderTodosPage()
 
-    const input = await screen.findByPlaceholderText('Add a task')
+    const { input, button } = await waitForTodoFormReady()
     await user.type(input, 'Write tests')
-    await user.click(screen.getByRole('button', { name: /add/i }))
+    await user.click(button)
 
     await screen.findByText('Write tests')
 
@@ -85,9 +98,9 @@ describe('TodosPage', () => {
     const user = userEvent.setup()
     renderTodosPage()
 
-    const input = await screen.findByPlaceholderText('Add a task')
+    const { input, button } = await waitForTodoFormReady()
     await user.type(input, 'Ship release')
-    await user.click(screen.getByRole('button', { name: /add/i }))
+    await user.click(button)
 
     await screen.findByText('Ship release')
 
