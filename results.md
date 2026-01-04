@@ -22,3 +22,76 @@ These updates collectively ensure that the project's documentation is accurate, 
 ### `specs/001-todo-list/verification.md` Update
 
 A note has been added to `specs/001-todo-list/verification.md` under the "Manual repro steps (UI)" section. This note clarifies that the frontend defaults to API mocks in development and instructs users on how to disable these mocks (`VITE_ENABLE_MOCKS=false`) to interact with the live API. This ensures users can accurately verify the full-stack integration of the ToDo List feature.
+
+---
+
+## Deploy Readiness (DevOps)
+
+### Pipeline audit notes
+
+- `backend-ci` provisions Postgres, runs lint/typecheck/security/migrations/tests, and verifies `openapi/openapi.json` is up to date.
+- `frontend-ci` runs `npm ci`, installs Playwright, executes typecheck/lint/tests/build, then runs mutation tests in a separate job.
+- Local parity aligns with `make ci` plus `make migrate-up` and `make openapi-export` + `git diff --exit-code openapi`; frontend parity also needs Playwright install, `npm run build`, and `npm run test:mutation` which are not covered by `make ci`.
+- `pipeline_local` is not defined in repo tooling; recommend mapping it to the local parity steps above.
+
+### Rollback plan
+
+- Redeploy the previous image/commit and cut traffic to the new release.
+- Restore the DB from a pre-release backup if data integrity is impacted.
+- If a safe downgrade exists, run `alembic downgrade <previous_revision>` in the backend.
+- Re-run smoke tests and health checks, then document the incident.
+
+### Verification steps
+
+- Health: `GET /api/health/live`, `GET /api/health/ready`.
+- API smoke: `POST /api/tasks`, `GET /api/tasks`, `PATCH /api/tasks/{task_id}`, `DELETE /api/tasks/{task_id}`, and reject empty task input.
+- UI smoke: add, complete, and delete tasks; refresh to confirm persistence.
+
+### Commands run
+
+- `ls`
+- `ls .sdlc`
+- `cat AGENTS.md`
+- `cat specs/001-todo-list/specs.md`
+- `cat results.md`
+- `rg -n "pipeline|ci|workflow|github|actions|gates" README.md Makefile .github -S`
+- `sed -n '1,200p' .github/workflows/backend-ci.yml`
+- `sed -n '1,200p' .github/workflows/frontend-ci.yml`
+- `rg -n "pipeline_local|pipeline" -S .`
+- `sed -n '1,220p' Makefile`
+- `rg -n "todo|task" openapi/openapi.json`
+- `head -n 40 openapi/openapi.json`
+- `sed -n '430,640p' openapi/openapi.json`
+- `rg -n "health" openapi/openapi.json | head -n 40`
+
+---
+
+## Deploy Readiness Update
+
+### Pipeline audit notes
+
+- Local CI parity and pipeline expectations are documented in `deploy-readiness.md`.
+- No additional pipeline inspection was performed during this update.
+
+### Rollback plan
+
+- Cut traffic to the new release and redeploy the previous image/commit.
+- Restore the DB from a pre-release backup if data integrity is impacted.
+- If a safe downgrade exists, run `alembic downgrade <previous_revision>`.
+- Re-run smoke tests and health checks, then document findings.
+
+### Verification steps
+
+- Health: `GET /api/health/live`, `GET /api/health/ready`.
+- API smoke: `POST /api/tasks`, `GET /api/tasks`, `PATCH /api/tasks/{task_id}`, `DELETE /api/tasks/{task_id}`, and reject empty task input.
+- UI smoke: add, complete, and delete tasks; refresh to confirm persistence.
+
+### Commands run
+
+- `ls`
+- `ls .sdlc`
+- `cat AGENTS.md`
+- `cat ./.sdlc/agents.md`
+- `cat specs/001-todo-list/specs.md`
+- `cat deploy-readiness.md`
+- `cat results.md`
