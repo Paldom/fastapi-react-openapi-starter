@@ -18,6 +18,9 @@ List the key files you read and relied on:
 * `specs/001-todo-list/tasks.md`
 * `specs/001-todo-list/data-model.md`
 * `specs/001-todo-list/contracts/todos-openapi.yaml`
+* `Makefile`
+* `openapi/README.md`
+* `frontend/package.json`
 * `backend/src/fastapi_react_openapi_starter/db/models/todo.py`
 * `backend/src/fastapi_react_openapi_starter/db/models/user.py`
 * `backend/src/fastapi_react_openapi_starter/db/models/__init__.py`
@@ -32,6 +35,7 @@ Explain what you did and why:
 
 * Reviewed existing todo model/migration against the data-model validation rules.
 * Added a DB-level check constraint to prevent empty/whitespace-only descriptions to backstop application validation.
+* No additional code changes were required after re-checking the phase gates.
 
 ### Tradeoffs / alternatives considered
 
@@ -75,18 +79,37 @@ Include exact commands and outcomes:
 * `rg "sqlite" -n backend` -> no matches
 * `rg "SQLAlchemy|sqlalchemy" -n backend/pyproject.toml` -> ok
 * `cat results.md` -> ok
+* `rg -n "schema" specs openapi backend -S` -> ok
+* `rg -n "schema_lint|interface_generate" Makefile` -> no matches
+* `cat Makefile` -> ok
+* `rg -n "schema_lint|interface_generate" -S .` -> no matches
+* `rg --files -g "*schema*"` -> ok
+* `ls -a` -> ok
+* `ls .specify` -> ok
+* `ls .specify/scripts` -> ok
+* `ls .specify/scripts/bash` -> ok
+* `rg -n "schema" .specify -S` -> no matches
+* `sed -n '1,220p' backend/src/fastapi_react_openapi_starter/db/models/todo.py` -> ok
+* `sed -n '1,240p' backend/alembic/versions/0002_add_todos.py` -> ok
+* `sed -n '1,220p' specs/001-todo-list/tasks.md` -> ok
+* `cat openapi/README.md` -> ok
+* `cat frontend/package.json` -> ok
+* `rg -n "schema_lint|interface_generate" -S .claude .codex .github` -> no matches
+* `schema_lint` -> failed (command not found)
+* `interface_generate` -> failed (command not found)
 
 ## Gate results (self-run)
 
 If you ran gates locally, summarize:
 
-* schema_lint: not run (no local command found)
-* interface_generate: not run (no local command found)
+* schema_lint: failed (command not found: schema_lint)
+* interface_generate: failed (command not found: interface_generate)
 
 ## Risks / follow-ups
 
 * If `0002_add_todos` has already been applied in any environment, add a follow-up migration to introduce `ck_todos_description_nonempty` with `ALTER TABLE` before deploying.
 * Run `make migrate-up` in a local DB to validate the upgrade path once backend changes land.
+* Define or document the local commands that map to `schema_lint` and `interface_generate` so the phase gates can be executed.
 
 ## Notes for reviewers
 
