@@ -55,6 +55,8 @@
 - `backend/README.md` - aligned setup steps, env notes, migrations, and production guidance with code.
 - `frontend/README.md` - corrected setup, env location, features, and tech stack versions.
 - `openapi/README.md` - documented `/api` base path behavior.
+- `backend/tests/test_auth.py` - applied ruff formatting from lint gate.
+- `backend/tests/test_users.py` - removed hardcoded default password argument to satisfy lint rule S107.
 - `results.md` - updated paper trail for this docs pass.
 
 ## Commands executed
@@ -103,10 +105,22 @@
 - `sed -n '1,200p' frontend/src/main.tsx` -> pass
 - `python - <<'PY' ...` (OpenAPI inspection: info/paths, /auth token, security schemes, /auth + users) -> pass
 - `git status -sb` -> pass
+- `cat results.md` -> pass
+- `make lint` -> fail (S107 hardcoded password default in tests)
+- `cd backend && ruff format .` -> pass
+- `rg -n "S10[5-7]|bandit" backend/pyproject.toml` -> pass
+- `sed -n '50,90p' backend/pyproject.toml` -> pass
+- `sed -n '1,120p' backend/tests/test_users.py` -> pass
+- `sed -n '120,260p' backend/tests/test_users.py` -> pass
+- `make lint` -> pass
+- `git status -sb` -> pass
+- `git diff --stat` -> pass
+- `git diff backend/tests/test_auth.py` -> pass
+- `git diff backend/tests/test_users.py` -> pass
 
 ## Gate results (self-run)
 
-- lint: not run (docs-only pass)
+- lint: pass
 
 ## Risks / follow-ups
 

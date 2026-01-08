@@ -14,8 +14,10 @@ async def _auth_header(client: AsyncClient, *, email: str, password: str) -> dic
 
 
 async def _create_user(
-    client: AsyncClient, *, email: str, password: str = "SuperSecret123"
+    client: AsyncClient, *, email: str, password: str | None = None
 ) -> dict[str, object]:
+    if password is None:
+        password = "SuperSecret123"
     create_res = await client.post("/api/users", json={"email": email, "password": password})
     assert create_res.status_code == 201, create_res.text
     return create_res.json()
@@ -45,9 +47,7 @@ async def test_create_user_duplicate_email(client: AsyncClient) -> None:
 
     await _create_user(client, email=email)
 
-    res2 = await client.post(
-        "/api/users", json={"email": email, "password": "AnotherSecret456"}
-    )
+    res2 = await client.post("/api/users", json={"email": email, "password": "AnotherSecret456"})
     assert res2.status_code == 409
     assert res2.json()["error"]["code"] == "user_email_exists"
 
@@ -91,18 +91,14 @@ async def test_create_user_invalid_email(client: AsyncClient) -> None:
 
 
 async def test_create_user_short_password(client: AsyncClient) -> None:
-    res = await client.post(
-        "/api/users", json={"email": "short@example.com", "password": "short"}
-    )
+    res = await client.post("/api/users", json={"email": "short@example.com", "password": "short"})
     assert res.status_code == 422
     detail = res.json()["detail"]
     assert any(error["loc"][-1] == "password" for error in detail)
 
 
 async def test_create_user_long_password(client: AsyncClient) -> None:
-    res = await client.post(
-        "/api/users", json={"email": "long@example.com", "password": "a" * 129}
-    )
+    res = await client.post("/api/users", json={"email": "long@example.com", "password": "a" * 129})
     assert res.status_code == 422
     detail = res.json()["detail"]
     assert any(error["loc"][-1] == "password" for error in detail)
@@ -163,9 +159,7 @@ async def test_get_user_invalid_uuid(client: AsyncClient) -> None:
         ("offset=-1", "offset"),
     ],
 )
-async def test_list_users_validation(
-    client: AsyncClient, query: str, field: str
-) -> None:
+async def test_list_users_validation(client: AsyncClient, query: str, field: str) -> None:
     email = f"valid-{uuid.uuid4()}@example.com"
     await _create_user(client, email=email, password="SuperSecret123")
     headers = await _auth_header(client, email=email, password="SuperSecret123")
