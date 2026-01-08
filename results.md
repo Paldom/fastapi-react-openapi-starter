@@ -5,102 +5,83 @@
 ## Problem statement
 
 * Spec: `specs/001-todo-list/spec.md` (missing in this worktree)
-* Phase: `ui - UI Design Alternatives`
-* What the user/system needs: produce 2-4 UI alternatives and a production UI brief at `specs/001-todo-list/ui.md`, but the spec file is not present so requirements are unknown.
+* Phase: `schema - Schema & Contracts`
+* What the user/system needs: design and implement schema/contract updates per the spec; blocked until the spec is available.
 
 ## Context used
 
 List the key files you read and relied on:
 
 * `AGENTS.md`
+* `Makefile`
 * `README.md`
-* `.specify/memory/constitution.md`
+* `openapi/README.md`
+* `frontend/package.json`
+* `.github/workflows/backend-ci.yml`
 * `results.md`
 
 ## Approach
 
 Explain what you did and why:
 
-* Searched for the required spec/plan/tasks files in the worktree; none exist, so the UI design work is blocked pending the spec.
-* Reconfirmed the spec/plan/tasks files are still missing and avoided drafting UI alternatives without the source-of-truth requirements.
-* Rechecked for `specs/001-todo-list/spec.md` and `ui.md`; still missing, so no UI artifacts were created.
+* Looked for the required spec/plan/tasks files and orchestrator guidance in this worktree; none exist, so schema/contract work is blocked pending the spec.
+* Re-ran the contract gates: OpenAPI export succeeded; interface generation failed due to missing frontend tooling.
 
 ### Tradeoffs / alternatives considered
 
-* Avoided inventing UI requirements without the source-of-truth spec.
+* Avoided inventing schema or contract details without the source-of-truth spec.
 
 ## Changes made
 
 ### Files changed
 
-* `results.md` - recorded the missing spec/blocker and command audit.
-* `results.md` - appended current run details.
-* `results.md` - appended current run details noting no spec/UI files found.
+* `results.md` - updated run report with gate reruns and command audit.
 
 ### Key diffs / decisions
 
-* None; blocked awaiting spec.
+* OpenAPI export left `openapi/openapi.json` unchanged; frontend interface generation failed because `orval` was not available.
 
 ## Commands executed
 
 Include exact commands and outcomes:
 
 * `ls` -> pass
-* `ls specs/001-todo-list` -> fail (no such file or directory)
-* `rg --files -g 'spec.md' -g 'plan.md' -g 'tasks.md' -g 'design-system.md' -g 'agents.md'` -> no matches
-* `ls -a` -> pass
-* `ls -a .sdlc` -> fail (no such file or directory)
-* `ls -a .specify` -> pass
-* `rg --files .specify/memory -g 'design-system.md' -g 'agents.md'` -> no matches
-* `cat .specify/memory/constitution.md` -> pass
-* `rg --files -g 'spec.md' -g 'plan.md' -g 'tasks.md' -g 'ui.md' -g '*.md' specs .specify` -> partial fail (specs dir missing)
-* `rg --files -g '*001-todo-list*'` -> no matches
-* `rg --files` -> pass
-* `cat README.md` -> pass
 * `cat AGENTS.md` -> pass
-* Additional commands executed (current run):
-* `rg --files` -> pass
-* `rg --files specs .specify . -g 'specs/**' -g '.specify/**' -g '.sdlc/**'` -> partial fail (specs/.sdlc missing)
-* `ls` -> pass
-* `ls -a` -> pass
-* `rg -n "todo"` -> pass (no spec matches)
-* `cat .specify/memory/constitution.md` -> pass
-* `cat AGENTS.md` -> pass
-* `cat README.md` -> pass
-* Additional commands executed (current run, follow-up):
-* `ls` -> pass
 * `ls specs/001-todo-list` -> fail (no such file or directory)
-* `rg --files -g 'spec.md' -g 'plan.md' -g 'tasks.md'` -> no matches
-* `rg --files -g 'spec.md' -g 'specs/**'` -> no matches
-* `rg --files -g '*.md'` -> pass
-* `rg -n "todo"` -> pass (no spec matches)
+* `ls specs` -> fail (no such file or directory)
+* `rg --files -g 'spec.md' -g 'plan.md' -g 'tasks.md' -g '*.md' specs .specify` -> fail (specs missing; rg reported error)
 * `ls -a` -> pass
-* `ls .sdlc` -> fail (no such file or directory)
-* `cat .specify/memory/design-system.md` -> fail (no such file or directory)
 * `ls .specify` -> pass
-* `ls .specify/memory` -> pass
-* `cat AGENTS.md` -> pass
-* `cat .specify/memory/constitution.md` -> pass
-* Additional commands executed (current run):
-* `rg --files -g 'specs/**' -g 'spec.md'` -> no matches (exit 1)
-* `rg --files -g 'ui.md'` -> no matches (exit 1)
+* `ls .sdlc` -> fail (no such file or directory)
+* `cat results.md` -> pass
+* `git status -sb` -> pass
+* `rg -n "schema_lint|interface_generate" -S Makefile` -> fail (no matches)
+* `rg -n "schema_lint|interface_generate" -S .` -> pass
+* `rg -n "schema_lint|interface_generate|schema lint|interface generate|contract" -S .` -> pass
+* `cat Makefile` -> pass
+* `rg -n "openapi|schema" -S backend/scripts .specify .claude .codex .gemini` -> pass
+* `sed -n '150,220p' README.md` -> pass
+* `cat frontend/package.json` -> pass
+* `rg -n "schema_lint|interface_generate|openapi" -S .github` -> pass
+* `sed -n '1,160p' .github/workflows/backend-ci.yml` -> pass
+* `cat openapi/README.md` -> pass
+* `make openapi-export` -> pass
+* `git status -sb` -> pass
+* `npm run api:gen` (in `frontend`) -> fail (`orval` not found)
 
 ## Gate results (self-run)
 
 If you ran gates locally, summarize:
 
-* lint: not run
-* unit tests: not run
-* coverage: not run
-* mutation: not run
-* schema validation: not run
-* phase gates: none configured
+* schema_lint: pass (`make openapi-export`)
+* interface_generate: fail (`npm run api:gen` -> `orval` not found)
 
 ## Risks / follow-ups
 
-* Missing `specs/001-todo-list/spec.md` blocks UI alternatives and `specs/001-todo-list/ui.md` delivery.
-* Still blocked until the spec (and optional plan/tasks) are provided in this worktree.
+* Missing `specs/001-todo-list/spec.md` blocks schema/contract delivery and reversible migration design.
+* Frontend `node_modules` (or `orval`) must be installed before interface generation can run.
 
 ## Notes for reviewers
 
-* Provide or restore `specs/001-todo-list/spec.md` (and plan/tasks if applicable) so UI design alternatives can be authored.
+* Provide or restore `specs/001-todo-list/spec.md` (and plan/tasks if applicable) in this worktree so schema and contract updates can be authored.
+* Install frontend dependencies, then rerun `npm run api:gen` to satisfy `interface_generate`.
