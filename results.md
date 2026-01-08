@@ -5,62 +5,123 @@
 ## Problem statement
 
 - Spec: `specs/001-todo-list/spec.md` (missing in this worktree)
-- Objective: expand backend unit tests for auth/user failure modes and run unit, coverage, and mutation checks.
+- Objective: update docs to match the implementation (README updates, run/verify, migration notes, API notes, what changed + why).
 
 ## Context used
 
 - `AGENTS.md`
 - `README.md`
+- `backend/README.md`
+- `frontend/README.md`
+- `openapi/README.md`
+- `openapi/openapi.json`
 - `Makefile`
-- `frontend/package.json`
-- `backend/tests/conftest.py`
-- `backend/tests/test_auth.py`
-- `backend/tests/test_users.py`
-- `backend/tests/test_health.py`
-- `backend/src/fastapi_react_openapi_starter/features/auth/dependencies.py`
+- `docker-compose.yml`
+- `backend/src/fastapi_react_openapi_starter/main.py`
+- `backend/src/fastapi_react_openapi_starter/api/router.py`
+- `backend/src/fastapi_react_openapi_starter/features/health/router.py`
 - `backend/src/fastapi_react_openapi_starter/features/auth/router.py`
+- `backend/src/fastapi_react_openapi_starter/features/auth/dependencies.py`
 - `backend/src/fastapi_react_openapi_starter/features/auth/service.py`
-- `backend/src/fastapi_react_openapi_starter/core/limits.py`
 - `backend/src/fastapi_react_openapi_starter/features/users/router.py`
 - `backend/src/fastapi_react_openapi_starter/features/users/schemas.py`
 - `backend/src/fastapi_react_openapi_starter/features/users/service.py`
-- `backend/src/fastapi_react_openapi_starter/features/users/repository.py`
+- `backend/src/fastapi_react_openapi_starter/core/config.py`
 - `backend/src/fastapi_react_openapi_starter/core/errors.py`
+- `backend/src/fastapi_react_openapi_starter/core/schemas.py`
+- `backend/src/fastapi_react_openapi_starter/core/middleware.py`
+- `backend/src/fastapi_react_openapi_starter/core/logging.py`
+- `backend/src/fastapi_react_openapi_starter/core/limits.py`
+- `backend/alembic/versions/0001_initial.py`
+- `backend/pyproject.toml`
+- `frontend/package.json`
+- `frontend/vite.config.ts`
+- `frontend/stryker.config.json`
+- `frontend/.env.example`
+- `frontend/.storybook/main.ts`
+- `frontend/src/shared/api/client.ts`
+- `frontend/src/main.tsx`
+- `.specify/memory/constitution.md`
 
 ## Approach
 
-- Covered /api/auth/me missing auth and missing-user token paths.
-- Added user input edge cases for long passwords and invalid UUID path params.
-- Ran backend unit and coverage checks; attempted frontend mutation run.
-- Re-ran unit, coverage, and mutation gates to confirm current status.
+- Reviewed backend routes, schemas, and settings to align API notes and env docs.
+- Cross-checked OpenAPI output and frontend client setup to confirm base paths and auth details.
+- Updated README files to include run/verify steps, migration notes, API notes, and implementation rationale.
 
 ## Changes made
 
-- `backend/tests/test_auth.py` - added tests for missing auth on `/api/auth/me` and valid token with non-existent user.
-- `backend/tests/test_users.py` - added long password validation test and invalid UUID path test.
-- No code changes in this pass (gate re-run only).
+- `README.md` - refreshed run/verify steps, environment details, migration notes, API notes, and "what changed + why".
+- `backend/README.md` - aligned setup steps, env notes, migrations, and production guidance with code.
+- `frontend/README.md` - corrected setup, env location, features, and tech stack versions.
+- `openapi/README.md` - documented `/api` base path behavior.
+- `backend/tests/test_auth.py` - applied ruff formatting from lint gate.
+- `backend/tests/test_users.py` - removed hardcoded default password argument to satisfy lint rule S107.
+- `results.md` - updated paper trail for this docs pass.
 
 ## Commands executed
 
 - `ls` -> pass
 - `cat AGENTS.md` -> pass
+- `ls .sdlc` -> fail (no such file or directory)
+- `ls .specify` -> pass
+- `ls .specify/memory` -> pass
+- `cat .specify/memory/constitution.md` -> pass
 - `ls specs/001-todo-list` -> fail (no such file or directory)
-- `rg -n "todo" backend frontend -S` -> pass
-- `pytest backend/tests` -> pass (23 skipped; DB unavailable)
-- `pytest backend/tests --cov=fastapi_react_openapi_starter --cov-report=term-missing` -> pass (23 skipped; coverage report emitted)
-- `npm run test:mutation` (in `frontend`) -> fail (`stryker` not found; deps not installed)
-- `pytest backend/tests` -> pass (23 skipped; DB unavailable)
-- `pytest backend/tests --cov=fastapi_react_openapi_starter --cov-report=term-missing` -> pass (23 skipped; coverage report emitted)
-- `npm run test:mutation` (in `frontend`) -> fail (`stryker` not found; deps not installed)
+- `ls specs` -> fail (no such file or directory)
+- `rg --files` -> pass
+- `cat README.md` -> pass
+- `cat backend/README.md` -> pass
+- `cat openapi/README.md` -> pass
+- `cat frontend/README.md` -> pass
+- `cat Makefile` -> pass
+- `cat docker-compose.yml` -> pass
+- `cat backend/Dockerfile` -> pass
+- `cat frontend/.env.example` -> pass
+- `cat backend/pyproject.toml` -> pass
+- `cat frontend/package.json` -> pass
+- `cat frontend/stryker.config.json` -> pass
+- `cat frontend/.storybook/main.ts` -> pass
+- `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/main.py` -> pass
+- `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/api/router.py` -> pass
+- `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/features/health/router.py` -> pass
+- `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/features/auth/router.py` -> pass
+- `sed -n '1,240p' backend/src/fastapi_react_openapi_starter/features/users/router.py` -> pass
+- `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/features/users/schemas.py` -> pass
+- `sed -n '1,240p' backend/src/fastapi_react_openapi_starter/features/auth/service.py` -> pass
+- `sed -n '1,240p' backend/src/fastapi_react_openapi_starter/features/users/service.py` -> pass
+- `sed -n '1,240p' backend/src/fastapi_react_openapi_starter/features/auth/dependencies.py` -> pass
+- `sed -n '1,260p' backend/src/fastapi_react_openapi_starter/core/config.py` -> pass
+- `sed -n '1,240p' backend/src/fastapi_react_openapi_starter/core/errors.py` -> pass
+- `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/core/schemas.py` -> pass
+- `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/core/middleware.py` -> pass
+- `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/core/logging.py` -> pass
+- `cat backend/src/fastapi_react_openapi_starter/core/limits.py` -> pass
+- `sed -n '1,200p' backend/tests/test_auth.py` -> pass
+- `sed -n '1,260p' backend/tests/test_users.py` -> pass
+- `sed -n '1,200p' backend/alembic/versions/0001_initial.py` -> pass
+- `sed -n '1,260p' frontend/vite.config.ts` -> pass
+- `sed -n '1,200p' frontend/src/shared/api/client.ts` -> pass
+- `sed -n '1,200p' frontend/src/main.tsx` -> pass
+- `python - <<'PY' ...` (OpenAPI inspection: info/paths, /auth token, security schemes, /auth + users) -> pass
+- `git status -sb` -> pass
+- `cat results.md` -> pass
+- `make lint` -> fail (S107 hardcoded password default in tests)
+- `cd backend && ruff format .` -> pass
+- `rg -n "S10[5-7]|bandit" backend/pyproject.toml` -> pass
+- `sed -n '50,90p' backend/pyproject.toml` -> pass
+- `sed -n '1,120p' backend/tests/test_users.py` -> pass
+- `sed -n '120,260p' backend/tests/test_users.py` -> pass
+- `make lint` -> pass
+- `git status -sb` -> pass
+- `git diff --stat` -> pass
+- `git diff backend/tests/test_auth.py` -> pass
+- `git diff backend/tests/test_users.py` -> pass
 
 ## Gate results (self-run)
 
-- unit_test: skipped (Postgres unavailable; tests skipped)
-- coverage: generated but based on skipped tests; report shows 67% coverage from imports only
-- mutation: failed (`stryker` missing; `node_modules` not installed)
+- lint: pass
 
 ## Risks / follow-ups
 
-- Missing `specs/001-todo-list/spec.md` blocks verification against acceptance criteria.
-- Start Postgres or set `DATABASE_URL` to run backend tests instead of skipping.
-- Install frontend dependencies (`npm ci`) to run mutation testing.
+- Missing `specs/001-todo-list/spec.md` blocks direct verification against acceptance criteria.

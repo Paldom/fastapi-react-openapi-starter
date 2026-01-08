@@ -71,13 +71,9 @@ async def test_auth_me_requires_auth(client: AsyncClient) -> None:
     assert me_res.json()["detail"] == "Not authenticated"
 
 
-async def test_auth_token_missing_subject(
-    client: AsyncClient, settings: Settings
-) -> None:
+async def test_auth_token_missing_subject(client: AsyncClient, settings: Settings) -> None:
     expire = datetime.now(UTC) + timedelta(minutes=5)
-    token = jwt.encode(
-        {"exp": expire}, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM
-    )
+    token = jwt.encode({"exp": expire}, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
     res = await client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"})
     assert res.status_code == 401
     assert res.json()["error"]["code"] == "invalid_token"
