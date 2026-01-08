@@ -13,7 +13,7 @@ paths:
       tags:
         - todos
       security:
-        - bearerAuth: []
+        - OAuth2PasswordBearer: []
       parameters:
         - name: limit
           in: query
@@ -51,7 +51,7 @@ paths:
       tags:
         - todos
       security:
-        - bearerAuth: []
+        - OAuth2PasswordBearer: []
       requestBody:
         required: true
         content:
@@ -76,7 +76,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ValidationErrorResponse'
+                $ref: '#/components/schemas/HTTPValidationError'
 
   /api/todos/{todo_id}:
     get:
@@ -86,7 +86,7 @@ paths:
       tags:
         - todos
       security:
-        - bearerAuth: []
+        - OAuth2PasswordBearer: []
       parameters:
         - name: todo_id
           in: path
@@ -127,7 +127,7 @@ paths:
       tags:
         - todos
       security:
-        - bearerAuth: []
+        - OAuth2PasswordBearer: []
       parameters:
         - name: todo_id
           in: path
@@ -171,7 +171,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ValidationErrorResponse'
+                $ref: '#/components/schemas/HTTPValidationError'
 
     delete:
       operationId: todos_delete
@@ -180,7 +180,7 @@ paths:
       tags:
         - todos
       security:
-        - bearerAuth: []
+        - OAuth2PasswordBearer: []
       parameters:
         - name: todo_id
           in: path
@@ -212,10 +212,12 @@ paths:
 
 components:
   securitySchemes:
-    bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: JWT
+    OAuth2PasswordBearer:
+      type: oauth2
+      flows:
+        password:
+          tokenUrl: auth/token
+          scopes: {}
 
   schemas:
     TodoCreate:
@@ -297,34 +299,49 @@ components:
           type: integer
           description: Page offset
 
-    ErrorResponse:
+    ErrorDetail:
       type: object
       required:
+        - code
         - message
-        - error_code
       properties:
+        code:
+          type: string
+          description: Machine-readable error code
         message:
           type: string
           description: Human-readable error message
-        error_code:
-          type: string
-          description: Machine-readable error code
 
-    ValidationErrorResponse:
+    ErrorResponse:
       type: object
       required:
-        - detail
+        - error
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorDetail'
+
+    ValidationError:
+      type: object
+      required:
+        - loc
+        - msg
+        - type
+      properties:
+        loc:
+          type: array
+          items:
+            anyOf:
+              - type: string
+              - type: integer
+        msg:
+          type: string
+        type:
+          type: string
+
+    HTTPValidationError:
+      type: object
       properties:
         detail:
           type: array
           items:
-            type: object
-            properties:
-              loc:
-                type: array
-                items:
-                  type: string
-              msg:
-                type: string
-              type:
-                type: string
+            $ref: '#/components/schemas/ValidationError'

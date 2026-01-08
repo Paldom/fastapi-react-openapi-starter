@@ -5,8 +5,8 @@
 ## Problem statement
 
 * Spec: `specs/001-todo-list/spec.md`
-* Phase: `ui - UI Design Alternatives`
-* What the user/system needs: UX design alternatives for the Todo List feature, plus a selected production UI brief covering flows, states, a11y, and responsiveness.
+* Phase: `schema - Schema & Contracts`
+* What the user/system needs: Align todo schema/migrations with data-model constraints, focusing on DB-level validation safety.
 
 ## Context used
 
@@ -16,73 +16,78 @@ List the key files you read and relied on:
 * `specs/001-todo-list/spec.md`
 * `specs/001-todo-list/plan.md`
 * `specs/001-todo-list/tasks.md`
-* `specs/001-todo-list/research.md`
-* `specs/001-todo-list/quickstart.md`
-* `specs/001-todo-list/ui.md`
+* `specs/001-todo-list/data-model.md`
+* `specs/001-todo-list/contracts/todos-openapi.yaml`
+* `backend/src/fastapi_react_openapi_starter/db/models/todo.py`
+* `backend/src/fastapi_react_openapi_starter/db/models/user.py`
+* `backend/src/fastapi_react_openapi_starter/db/models/__init__.py`
+* `backend/alembic/versions/0001_initial.py`
+* `backend/alembic/versions/0002_add_todos.py`
+* `backend/pyproject.toml`
+* `openapi/openapi.json`
 
 ## Approach
 
 Explain what you did and why:
 
-* Confirmed there were no new suggestions to apply and validated the prior UI brief still aligns with the phase goals.
-* Kept the existing design alternatives and production brief unchanged because no updates were requested.
+* Reviewed existing todo model/migration against the data-model validation rules.
+* Added a DB-level check constraint to prevent empty/whitespace-only descriptions to backstop application validation.
 
 ### Tradeoffs / alternatives considered
 
-* Split-pane inspector and card-based list provide clarity or friendliness but add navigation overhead or scrolling.
+* Kept the composite index on `(user_id, created_at)` as-is since Postgres can scan it in reverse for newest-first ordering without needing a DESC index.
 
 ## Changes made
 
 ### Files changed
 
-* `results.md` - updated run report with current work; no UI spec changes were required.
+* `backend/src/fastapi_react_openapi_starter/db/models/todo.py` - added a check constraint for non-empty descriptions.
+* `backend/alembic/versions/0002_add_todos.py` - included the same check constraint at table creation.
 
 ### Key diffs / decisions
 
-* No design changes; the prior UI brief stands as-is.
+* Added `ck_todos_description_nonempty` with `char_length(btrim(description)) > 0` to enforce trimmed non-empty descriptions at the DB layer.
 
 ## Commands executed
 
 Include exact commands and outcomes:
 
 * `ls` -> ok
-* `ls .sdlc` -> no such file or directory
-* `ls .specify/memory` -> ok
-* `ls specs/001-todo-list` -> ok
 * `cat AGENTS.md` -> ok
+* `ls specs/001-todo-list` -> ok
 * `cat specs/001-todo-list/spec.md` -> ok
 * `cat specs/001-todo-list/plan.md` -> ok
 * `cat specs/001-todo-list/tasks.md` -> ok
-* `cat specs/001-todo-list/ui.md` -> ok
-* `cat specs/001-todo-list/quickstart.md` -> ok
-* `cat specs/001-todo-list/research.md` -> ok
-* `cat results.md` -> ok
-* `ls frontend/src` -> ok
-* `ls frontend/src/components` -> ok
-* `ls frontend/src/components/ui` -> ok
-* `sed -n '1,200p' specs/001-todo-list/ui.md` -> ok
-* `sed -n '200,400p' specs/001-todo-list/ui.md` -> ok
-* `ls` -> ok
+* `cat specs/001-todo-list/data-model.md` -> ok
+* `ls specs/001-todo-list/contracts` -> ok
+* `cat specs/001-todo-list/contracts/todos-openapi.yaml` -> ok
+* `ls backend` -> ok
+* `ls backend/src/fastapi_react_openapi_starter/db/models` -> ok
+* `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/db/models/todo.py` -> ok
+* `ls backend/alembic/versions` -> ok
+* `sed -n '1,200p' backend/alembic/versions/0002_add_todos.py` -> ok
+* `sed -n '1,200p' backend/alembic/versions/0001_initial.py` -> ok
+* `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/db/models/user.py` -> ok
+* `cat backend/src/fastapi_react_openapi_starter/db/models/__init__.py` -> ok
+* `rg "CheckConstraint|CHECK" -n backend/src backend/alembic` -> no matches
+* `ls openapi` -> ok
+* `rg "\\/api\\/todos" -n openapi/openapi.json` -> no matches
+* `rg "sqlite" -n backend` -> no matches
+* `rg "SQLAlchemy|sqlalchemy" -n backend/pyproject.toml` -> ok
 * `cat results.md` -> ok
 
 ## Gate results (self-run)
 
 If you ran gates locally, summarize:
 
-* lint: not run
-* unit tests: not run
-* coverage: not run
-* mutation: not run
-* schema validation: not run
+* schema_lint: not run (no local command found)
+* interface_generate: not run (no local command found)
 
 ## Risks / follow-ups
 
-* Confirm desired ordering (newest-first vs oldest-first) for the list and completed items.
-* Validate pagination/long-list handling with product expectations (over 100 items).
-* Confirm whether a manual refresh affordance is needed for multi-tab updates.
-* Verify which shared UI primitives (Alert/Card) are the preferred choices for error/empty states.
+* If `0002_add_todos` has already been applied in any environment, add a follow-up migration to introduce `ck_todos_description_nonempty` with `ALTER TABLE` before deploying.
+* Run `make migrate-up` in a local DB to validate the upgrade path once backend changes land.
 
 ## Notes for reviewers
 
-* Focus on the production brief in `specs/001-todo-list/ui.md` and alignment with FR-001..FR-011 and user stories.
-* No code changes; design-only update.
+* No contract changes were made in this worktree; OpenAPI updates should follow when todo routes/schemas are implemented.
