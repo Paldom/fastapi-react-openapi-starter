@@ -4,7 +4,8 @@
   },
   "nav": {
     "health": "Egészség",
-    "users": "Felhasználók"
+    "users": "Felhasználók",
+    "todos": "Teendők"
   },
   "health": {
     "title": "Rendszer állapota",
@@ -42,9 +43,38 @@
     },
     "currentEmail": "Aktuális felhasználó: {{email}}"
   },
+  "todos": {
+    "title": "Teendők",
+    "subtitle": "Kövesd a feladatokat, és jelöld készre őket.",
+    "newTitle": "Új teendő",
+    "descriptionLabel": "Feladat leírása",
+    "descriptionPlaceholder": "Mit kell elintézni?",
+    "create": "Teendő hozzáadása",
+    "creating": "Hozzáadás...",
+    "createError": "Nem sikerült létrehozni a teendőt. Próbáld újra.",
+    "listError": "Nem sikerült betölteni a teendőket.",
+    "emptyTitle": "Még nincsenek teendők",
+    "emptyDescription": "Adj hozzá egy első feladatot a kezdéshez.",
+    "markComplete": "Megjelölés késznek",
+    "markIncomplete": "Megjelölés folyamatban",
+    "edit": "Szerkesztés",
+    "editLabel": "Teendő leírásának szerkesztése",
+    "save": "Mentés",
+    "delete": "Törlés",
+    "deleting": "Törlés...",
+    "deleteTitle": "Törlöd a teendőt?",
+    "deleteDescription": "Ez végleg eltávolítja: \"{{description}}\".",
+    "updateError": "Nem sikerült frissíteni a teendőt.",
+    "deleteError": "Nem sikerült törölni a teendőt.",
+    "validation": {
+      "required": "Adj meg egy teendő leírást.",
+      "max": "A teendő legfeljebb 500 karakter lehet."
+    }
+  },
   "common": {
     "loading": "Betöltés...",
     "error": "Hiba történt",
-    "retry": "Újra"
+    "retry": "Újra",
+    "cancel": "Mégse"
   }
 }
