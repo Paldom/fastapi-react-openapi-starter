@@ -32,11 +32,13 @@
 - Covered /api/auth/me missing auth and missing-user token paths.
 - Added user input edge cases for long passwords and invalid UUID path params.
 - Ran backend unit and coverage checks; attempted frontend mutation run.
+- Re-ran unit, coverage, and mutation gates to confirm current status.
 
 ## Changes made
 
 - `backend/tests/test_auth.py` - added tests for missing auth on `/api/auth/me` and valid token with non-existent user.
 - `backend/tests/test_users.py` - added long password validation test and invalid UUID path test.
+- No code changes in this pass (gate re-run only).
 
 ## Commands executed
 
@@ -44,6 +46,9 @@
 - `cat AGENTS.md` -> pass
 - `ls specs/001-todo-list` -> fail (no such file or directory)
 - `rg -n "todo" backend frontend -S` -> pass
+- `pytest backend/tests` -> pass (23 skipped; DB unavailable)
+- `pytest backend/tests --cov=fastapi_react_openapi_starter --cov-report=term-missing` -> pass (23 skipped; coverage report emitted)
+- `npm run test:mutation` (in `frontend`) -> fail (`stryker` not found; deps not installed)
 - `pytest backend/tests` -> pass (23 skipped; DB unavailable)
 - `pytest backend/tests --cov=fastapi_react_openapi_starter --cov-report=term-missing` -> pass (23 skipped; coverage report emitted)
 - `npm run test:mutation` (in `frontend`) -> fail (`stryker` not found; deps not installed)
