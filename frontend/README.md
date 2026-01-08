@@ -1,20 +1,19 @@
-# Advanced standalone React Starter
+# Frontend
 
-A production-ready and standalone React application demonstrating advanced patterns and best practices for scalable frontend development.
+React + Vite frontend for the fastapi-react-openapi-starter monorepo.
 
 ## Features
 
 - Feature-first architecture with domain-driven organization
 - Type-safe API client generation (OpenAPI + Orval)
 - Server state with TanStack Query, client state with Zustand
-- Internationalization with react-i18next and locale-aware formatting
+- Internationalization with react-i18next
 - Tailwind CSS v4 with shadcn/ui components
-- Storybook with shadcn/ui story registry
+- Storybook with a11y addon and shadcn/ui stories
 - MSW for API mocking in development and tests
-- 80% test coverage with Vitest + mutation testing
+- Coverage thresholds (80% statements/lines/functions, 75% branches) and mutation testing
 - TypeScript strict mode with ESLint flat config
 - Route-level code splitting and performance optimization
-- Automated CI/CD with GitHub Actions
 
 ## Project Structure
 
@@ -96,9 +95,10 @@ components.json                   # shadcn/ui configuration
 
 **Prerequisites:** Node.js 24+
 
+From the `frontend/` directory:
+
 ```bash
-# Install dependencies
-npm install
+npm ci
 
 # Start dev server (http://localhost:5173)
 npm run dev
@@ -116,14 +116,14 @@ npm run preview
 # Run tests
 npm test
 
-# Run with coverage (80% enforced)
+# Run with coverage
 npm run test:coverage
-
-# Run with UI
-npm run test:ui
 
 # Mutation testing
 npm run test:mutation
+
+# Storybook test runner
+npm run test:storybook
 ```
 
 ## Storybook
@@ -163,40 +163,32 @@ npm run api:gen
 After backend contract changes:
 
 1. From repo root: `make openapi-export`
-2. Regenerate the client and MSW mocks: `npm run api:gen`
+2. From `frontend/`: `npm run api:gen`
 3. Commit `openapi/openapi.json` and the generated files under `src/shared/api/generated`
 
 ## Environment Variables
 
-Create a `.env` file in the root directory:
+Create a `frontend/.env` file (optional). Use `frontend/.env.example` as a starting point.
 
 ```env
-VITE_API_BASE_URL=http://localhost:3000/api
+VITE_API_BASE_URL=/api
 VITE_ENABLE_MOCKS=true
 ```
 
+`VITE_ENABLE_MOCKS` only affects development builds. Set it to `false` to disable MSW.
+
 ## Code Quality Standards
 
-- 80% test coverage enforced
-- Mutation testing for test effectiveness
-- TypeScript strict mode
-- Zero linting errors
-- WCAG compliant components
-
-## Contributing
-
-1. Follow the existing code structure
-2. Maintain 80% test coverage
-3. Ensure all tests pass including mutation tests
-4. Run `npm run lint:fix` and `npm run format` before committing
-5. Write meaningful commit messages
-6. Ensure no accessibility issues
+- Coverage thresholds enforced in Vitest (80% statements/lines/functions, 75% branches)
+- Mutation testing via Stryker for test effectiveness
+- TypeScript strict mode and ESLint flat config
+- Storybook a11y addon for accessibility checks
 
 ## Tech Stack
 
 - **React 19.1** - UI library
 - **TypeScript 5.9** - Type safety
-- **Vite 7.1** - Build tool
+- **Vite 7.3** - Build tool
 - **TanStack Query 5.90** - Server state
 - **Zustand 5.0** - Client state
 - **React Router 7.9** - Routing
