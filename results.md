@@ -13,6 +13,11 @@
 List the key files you read and relied on:
 
 * `AGENTS.md`
+* `Makefile`
+* `README.md`
+* `openapi/README.md`
+* `frontend/package.json`
+* `.github/workflows/backend-ci.yml`
 * `results.md`
 
 ## Approach
@@ -20,6 +25,7 @@ List the key files you read and relied on:
 Explain what you did and why:
 
 * Looked for the required spec/plan/tasks files and orchestrator guidance in this worktree; none exist, so schema/contract work is blocked pending the spec.
+* Re-ran the contract gates: OpenAPI export succeeded; interface generation failed due to missing frontend tooling.
 
 ### Tradeoffs / alternatives considered
 
@@ -29,11 +35,11 @@ Explain what you did and why:
 
 ### Files changed
 
-* `results.md` - updated run report with missing spec blocker and command audit.
+* `results.md` - updated run report with gate reruns and command audit.
 
 ### Key diffs / decisions
 
-* None; blocked awaiting spec.
+* OpenAPI export left `openapi/openapi.json` unchanged; frontend interface generation failed because `orval` was not available.
 
 ## Commands executed
 
@@ -49,18 +55,33 @@ Include exact commands and outcomes:
 * `ls .sdlc` -> fail (no such file or directory)
 * `cat results.md` -> pass
 * `git status -sb` -> pass
+* `rg -n "schema_lint|interface_generate" -S Makefile` -> fail (no matches)
+* `rg -n "schema_lint|interface_generate" -S .` -> pass
+* `rg -n "schema_lint|interface_generate|schema lint|interface generate|contract" -S .` -> pass
+* `cat Makefile` -> pass
+* `rg -n "openapi|schema" -S backend/scripts .specify .claude .codex .gemini` -> pass
+* `sed -n '150,220p' README.md` -> pass
+* `cat frontend/package.json` -> pass
+* `rg -n "schema_lint|interface_generate|openapi" -S .github` -> pass
+* `sed -n '1,160p' .github/workflows/backend-ci.yml` -> pass
+* `cat openapi/README.md` -> pass
+* `make openapi-export` -> pass
+* `git status -sb` -> pass
+* `npm run api:gen` (in `frontend`) -> fail (`orval` not found)
 
 ## Gate results (self-run)
 
 If you ran gates locally, summarize:
 
-* schema_lint: not run
-* interface_generate: not run
+* schema_lint: pass (`make openapi-export`)
+* interface_generate: fail (`npm run api:gen` -> `orval` not found)
 
 ## Risks / follow-ups
 
 * Missing `specs/001-todo-list/spec.md` blocks schema/contract delivery and reversible migration design.
+* Frontend `node_modules` (or `orval`) must be installed before interface generation can run.
 
 ## Notes for reviewers
 
 * Provide or restore `specs/001-todo-list/spec.md` (and plan/tasks if applicable) in this worktree so schema and contract updates can be authored.
+* Install frontend dependencies, then rerun `npm run api:gen` to satisfy `interface_generate`.
