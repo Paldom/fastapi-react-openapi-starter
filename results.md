@@ -45,6 +45,7 @@
 - `README.md` - clarified frontend env/mocks and verification prerequisites.
 - `backend/README.md` - clarified where `.env` is read for local `make dev-api` runs.
 - `frontend/README.md` - clarified `frontend/.env`, mock toggle, and API base guidance.
+- `backend/tests/test_todos.py` - reformatted to satisfy lint gate.
 - `results.md` - updated this report.
 
 ## Commands executed
@@ -100,10 +101,13 @@
 - `rg -n "make dev(\\b|$)"`
 - `cat specs/001-todo-list/ui.md`
 - `cat results.md`
+- `make lint` (failed: ruff format needed)
+- `ruff format tests/test_todos.py`
+- `make lint`
 
 ## Gate results
 
-- Not run (docs-only changes).
+- `make lint` (pass)
 
 ## Risks / follow-ups
 
