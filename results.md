@@ -3,8 +3,8 @@
 ## Problem statement
 
 * Spec: `specs/001-todo-list/spec.md`
-* Phase: implementation
-* Need: implement and verify full-stack todo list feature per spec/plan and ensure gates pass.
+* Phase: testing & coverage
+* Need: add unit tests for the todo list feature and run unit/coverage/mutation checks.
 
 ## Context used
 
@@ -12,108 +12,81 @@
 * `specs/001-todo-list/spec.md`
 * `specs/001-todo-list/plan.md`
 * `specs/001-todo-list/tasks.md`
-* `specs/001-todo-list/contracts/todos-openapi.yaml`
-* `backend/src/fastapi_react_openapi_starter/features/todos/{schemas,repository,service,router}.py`
-* `backend/src/fastapi_react_openapi_starter/db/models/todo.py`
-* `backend/src/fastapi_react_openapi_starter/api/router.py`
-* `backend/alembic/versions/0002_add_todos.py`
-* `openapi/openapi.json`
-* `frontend/src/features/todos/**`
-* `frontend/src/shared/api/generated/todos/**`
-* `frontend/public/locales/{en,hu}/common.json`
-* `frontend/src/shared/layout/SideNav.tsx`
-* `frontend/src/app/router/routes.tsx`
-* `frontend/src/i18n.ts`
+* `backend/src/fastapi_react_openapi_starter/features/todos/{router,service,repository,schemas}.py`
+* `backend/tests/conftest.py`
+* `backend/tests/test_todos.py`
+* `frontend/src/features/todos/pages/{TodosPage,TodosPage.test}.tsx`
+* `frontend/src/features/todos/components/{TodoForm,TodoItem,TodoList,EmptyState,DeleteConfirmDialog}.tsx`
+* `frontend/src/features/todos/components/{TodoForm.test,TodoItem.test}.tsx`
+* `frontend/src/features/todos/hooks/use-todos.ts`
+* `frontend/src/features/todos/hooks/use-todos.test.tsx`
+* `frontend/src/mocks/{handlers,server}.ts`
+* `frontend/src/shared/api/generated/todos/todos.msw.ts`
+* `frontend/src/shared/components/Input.tsx`
+* `frontend/src/test/setup.ts`
+* `frontend/public/locales/en/common.json`
 
 ## Approach
 
-* Verified backend/Frontend todo implementation against the spec, plan, and contract.
-* Added missing i18n typing entries so TypeScript resources align with new todos strings.
-* Ran backend quality gates and documented outcomes.
+* Expanded backend todo API tests to cover special characters, update validation, persistence after delete, and user-scoped listing.
+* Added frontend tests for retry-on-error list state, emoji handling on create, edit cancel/length validation, and optimistic update/delete hooks with rollback on failure.
 
 ## Changes made
 
-* `frontend/src/i18n.ts` - added `todos` and `nav.todos` keys plus `common.cancel` to the typed resources map.
-* No additional code changes in this improvement pass; refreshed `results.md` with new gate runs.
+* `backend/tests/test_todos.py` - added tests for trimming/special characters, update length validation, update persistence, deleted todo 404, and list scoping by user.
+* `frontend/src/features/todos/pages/TodosPage.test.tsx` - create with emoji text and retry flow for list errors.
+* `frontend/src/features/todos/components/TodoItem.test.tsx` - cancel editing and overlong edit validation.
+* `frontend/src/features/todos/hooks/use-todos.test.tsx` - new tests for optimistic update/delete and rollback behavior.
 
 ## Commands executed
 
-* `ls` -> ok
-* `cat AGENTS.md` -> ok
-* `ls .sdlc` -> failed (not found)
-* `ls .specify` -> ok
-* `cat .specify/memory/design-system.md` -> failed (not found)
-* `ls .specify/memory` -> ok
-* `cat .specify/memory/constitution.md` -> ok
-* `ls specs/001-todo-list` -> ok
-* `cat specs/001-todo-list/spec.md` -> ok
-* `cat specs/001-todo-list/plan.md` -> ok
-* `cat specs/001-todo-list/tasks.md` -> ok
-* `sed -n '1,200p' specs/001-todo-list/contracts/todos-openapi.yaml` -> ok
-* `sed -n '240,520p' specs/001-todo-list/contracts/todos-openapi.yaml` -> ok
-* `ls backend/src/fastapi_react_openapi_starter/features` -> ok
-* `find backend/src/fastapi_react_openapi_starter/features/todos -maxdepth 2 -type f -print` -> ok
-* `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/features/todos/schemas.py` -> ok
-* `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/features/todos/repository.py` -> ok
-* `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/features/todos/service.py` -> ok
-* `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/features/todos/router.py` -> ok
-* `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/db/models/todo.py` -> ok
-* `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/db/models/__init__.py` -> ok
-* `ls backend/alembic/versions` -> ok
-* `sed -n '1,200p' backend/alembic/versions/0002_add_todos.py` -> ok
-* `sed -n '1,200p' backend/src/fastapi_react_openapi_starter/api/router.py` -> ok
-* `rg -n "todos" openapi/openapi.json` -> ok
-* `rg -n "servers" -n openapi/openapi.json` -> ok (no matches)
-* `python - <<'PY' ... PY` (print TodoUpdate schema from OpenAPI) -> ok
-* `python - <<'PY' ... PY` (Pydantic TodoUpdate validation check) -> ok
-* `ls frontend` -> ok
-* `ls frontend/src/features` -> ok
-* `find frontend/src/features/todos -maxdepth 3 -type f -print` -> ok
-* `sed -n '1,220p' frontend/src/features/todos/hooks/use-todos.ts` -> ok
-* `sed -n '1,200p' frontend/src/features/todos/components/TodoForm.tsx` -> ok
-* `sed -n '1,260p' frontend/src/features/todos/components/TodoItem.tsx` -> ok
-* `sed -n '1,200p' frontend/src/features/todos/components/TodoList.tsx` -> ok
-* `sed -n '1,200p' frontend/src/features/todos/components/EmptyState.tsx` -> ok
-* `sed -n '1,240p' frontend/src/features/todos/components/DeleteConfirmDialog.tsx` -> ok
-* `sed -n '1,240p' frontend/src/features/todos/pages/TodosPage.tsx` -> ok
-* `sed -n '1,240p' frontend/src/features/todos/pages/TodosPage.test.tsx` -> ok
-* `sed -n '1,220p' frontend/src/app/router/routes.tsx` -> ok
-* `rg -n "todos" frontend/src` -> ok
-* `sed -n '1,160p' frontend/src/shared/layout/SideNav.tsx` -> ok
-* `sed -n '1,200p' frontend/src/i18n.ts` -> ok
-* `find frontend/src -path "*i18n*" -type f -maxdepth 4` -> ok
-* `find frontend/src -maxdepth 4 -type f -name "*.json"` -> ok (none)
-* `find frontend/public -type f -path "*locales*"` -> ok
-* `cat frontend/public/locales/en/common.json` -> ok
-* `cat frontend/public/locales/hu/common.json` -> ok
-* `cat frontend/src/i18next.d.ts` -> ok
-* `sed -n '1,200p' frontend/src/shared/api/client.ts` -> ok
-* `sed -n '1,120p' frontend/src/shared/api/generated/todos/todos.ts` -> ok
-* `find frontend/src/shared/api/generated -maxdepth 2 -type f -print` -> ok
-* `sed -n '1,200p' frontend/src/shared/api/generated/models/index.ts` -> ok
-* `sed -n '1,200p' frontend/src/mocks/handlers.ts` -> ok
-* `cat frontend/package.json` -> ok
-* `cat frontend/tsconfig.json` -> ok
-* `cat backend/pyproject.toml` -> ok
-* `git status -s` -> ok
-* `make lint` -> ok
-* `make typecheck` -> ok
-* `make security` -> ok
-* `make test` -> ok (9 skipped, DB unavailable)
-* `ls` -> ok
-* `cat results.md` -> ok
-* `cat Makefile` -> ok
-* `rg -n "schema_lint|schema-lint|schemalint" -S .` -> ok (no matches)
-* `make lint` -> ok
-* `make test` -> ok (9 skipped, DB unavailable)
+* `ls`
+* `cat AGENTS.md`
+* `rg --files -g '.sdlc/agents.md' -g 'specs/001-todo-list/plan.md' -g 'specs/001-todo-list/tasks.md' -g '.specify/memory/design-system.md'`
+* `cat specs/001-todo-list/spec.md`
+* `cat specs/001-todo-list/plan.md`
+* `cat specs/001-todo-list/tasks.md`
+* `rg --files -g 'backend/tests/**' -g 'frontend/src/**/*.test.*'`
+* `cat backend/tests/test_todos.py`
+* `cat backend/tests/conftest.py`
+* `cat backend/src/fastapi_react_openapi_starter/features/todos/router.py`
+* `cat backend/src/fastapi_react_openapi_starter/features/todos/service.py`
+* `cat backend/src/fastapi_react_openapi_starter/features/todos/repository.py`
+* `cat backend/src/fastapi_react_openapi_starter/features/todos/schemas.py`
+* `cat frontend/src/features/todos/pages/TodosPage.test.tsx`
+* `cat frontend/src/features/todos/components/TodoForm.test.tsx`
+* `cat frontend/src/features/todos/components/TodoItem.test.tsx`
+* `cat frontend/src/features/todos/hooks/use-todos.ts`
+* `cat frontend/src/features/todos/components/TodoItem.tsx`
+* `cat frontend/src/features/todos/components/TodoForm.tsx`
+* `cat frontend/src/features/todos/components/TodoList.tsx`
+* `cat frontend/src/features/todos/components/EmptyState.tsx`
+* `cat frontend/src/features/todos/components/DeleteConfirmDialog.tsx`
+* `cat frontend/src/features/todos/pages/TodosPage.tsx`
+* `cat frontend/src/mocks/handlers.ts`
+* `cat frontend/src/mocks/server.ts`
+* `rg -n "todos\\." frontend/src -S`
+* `rg --files -g '*.json' frontend -S | head -n 200`
+* `rg -n "todos" frontend/public/locales/en/common.json`
+* `cat frontend/public/locales/en/common.json`
+* `rg -n "getTodosUpdateMockHandler" frontend/src/shared/api/generated/todos/todos.msw.ts`
+* `sed -n '1,220p' frontend/src/shared/api/generated/todos/todos.msw.ts`
+* `cat frontend/src/features/users/hooks/use-users.test.tsx`
+* `cat frontend/src/shared/components/Input.tsx`
+* `rg -n "mutation|stryker|mutmut|cosmic|mutant" -S .`
+* `cat Makefile`
+* `test -d frontend/node_modules && echo 'node_modules present' || echo 'node_modules missing'`
+* `pytest backend/tests --cov=fastapi_react_openapi_starter --cov-report=term-missing`
+* `npm run test:coverage`
+* `npm run test:mutation`
 
 ## Gate results
 
-* lint: passed (`make lint`)
-* unit_test: passed (`make test`, 9 skipped due to missing DB)
-* schema_lint: not found in repo (no command available)
+* unit_test + coverage (backend): `pytest backend/tests --cov=fastapi_react_openapi_starter --cov-report=term-missing` -> 22 skipped (Postgres unavailable), coverage summary emitted.
+* coverage (frontend): `npm run test:coverage` -> failed (EPERM writing to `/Users/dpal/git/agentic-sdlc-new/agentic-sdlc/node_modules/.vite-temp/...`).
+* mutation (frontend): `npm run test:mutation` -> failed (`stryker` not found; node_modules unavailable).
 
 ## Risks / follow-ups
 
-* If a schema_lint command is required, confirm the intended script and run it.
-* Frontend lint/typecheck/tests were not run here (dependencies not installed).
+* Start Postgres (`make dev-db` or set `DATABASE_URL`) and re-run backend tests to exercise todo API coverage.
+* Install frontend dependencies in this worktree and ensure Vite cache directory is writable before re-running coverage and mutation.
