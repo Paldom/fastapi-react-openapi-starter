@@ -105,9 +105,7 @@ async def test_update_todo_validation(client: AsyncClient) -> None:
     headers = await _create_user_and_headers(client)
     todo = await _create_todo(client, headers, "Needs validation")
 
-    res = await client.patch(
-        f"/api/todos/{todo['id']}", json={"description": ""}, headers=headers
-    )
+    res = await client.patch(f"/api/todos/{todo['id']}", json={"description": ""}, headers=headers)
     assert res.status_code == 422
 
 

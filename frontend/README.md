@@ -35,7 +35,12 @@ src/
 │   │   ├── components/           # Feature components
 │   │   ├── hooks/                # Feature wrappers for Orval hooks
 │   │   └── pages/                # Feature pages
+│   ├── todos/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   └── pages/
 │   └── users/
+│       ├── components/
 │       ├── hooks/                # Feature wrappers for Orval hooks
 │       └── pages/                # User pages
 │
@@ -168,12 +173,15 @@ After backend contract changes:
 
 ## Environment Variables
 
-Create a `.env` file in the root directory:
+Create `frontend/.env` (or `.env.local`) to control API targets and mocks:
 
 ```env
 VITE_API_BASE_URL=http://localhost:3000/api
-VITE_ENABLE_MOCKS=true
+VITE_ENABLE_MOCKS=false
 ```
+
+Set `VITE_ENABLE_MOCKS=true` to use MSW mocks in development. If you serve the
+frontend from the backend (`SERVE_STATIC=true`), you can also use `VITE_API_BASE_URL=/api`.
 
 ## Code Quality Standards
 

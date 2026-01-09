@@ -11,6 +11,14 @@ FastAPI + React starter with OpenAPI-driven development, comprehensive tooling, 
 - **Testing**: Pytest (backend), Vitest + MSW (frontend), mutation testing (Stryker)
 - **CI/CD**: GitHub Actions with lint, typecheck, security, test, and OpenAPI drift detection
 
+## Todo List Feature
+
+### What changed + why
+
+- Added a `todos` table + migration to persist per-user tasks with required, 500-character max descriptions.
+- Added authenticated `/api/todos` endpoints with pagination so clients can create, list, update, and delete todos.
+- Added a `/todos` UI with create, complete, edit, and delete flows to deliver the requested task tracking feature.
+
 ## Prerequisites
 
 - Python 3.12+
@@ -52,11 +60,46 @@ The API is available at http://localhost:3000 with docs at http://localhost:3000
 
 ```bash
 cd frontend
+cp .env.example .env
+# Then edit .env to set VITE_ENABLE_MOCKS=false and VITE_API_BASE_URL=http://localhost:3000/api
 npm ci
 npm run dev
 ```
 
 The frontend runs at http://localhost:5173
+
+## Verify Todo List
+
+Make sure the frontend is pointing at the real API (set `VITE_ENABLE_MOCKS=false` and
+`VITE_API_BASE_URL=http://localhost:3000/api` in `frontend/.env`) before verifying the flows below.
+
+1. In the UI, open `/users`, create a user, and sign in (stores a token in localStorage).
+2. Open `/todos`, add a few tasks, then toggle completion, edit, and delete to verify the flows.
+
+Optional API check:
+
+```bash
+# Create a user
+curl -X POST http://localhost:3000/api/users \
+  -H "Content-Type: application/json" \
+  -d '{"email":"todo@example.com","password":"SuperSecret123"}'
+
+# Get a token
+curl -X POST http://localhost:3000/api/auth/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=todo@example.com&password=SuperSecret123"
+
+# Use the access_token from the response
+curl -X POST http://localhost:3000/api/todos \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Content-Type: application/json" \
+  -d '{"description":"First task"}'
+```
+
+## Migration Notes
+
+- New migration: `backend/alembic/versions/0002_add_todos.py` (creates `todos` table, indexes, and description constraints).
+- Run `make migrate-up` after pulling to apply the new table.
 
 ## Docker Development
 
@@ -187,6 +230,18 @@ CI will fail if the OpenAPI spec is out of sync.
 | `/api/users` | POST | No | Create user |
 | `/api/users` | GET | Yes | List users (paginated) |
 | `/api/users/{id}` | GET | Yes | Get user by ID |
+| `/api/todos` | GET | Yes | List todos (limit/offset) |
+| `/api/todos` | POST | Yes | Create todo |
+| `/api/todos/{id}` | GET | Yes | Get todo by ID |
+| `/api/todos/{id}` | PATCH | Yes | Update todo (description or completion) |
+| `/api/todos/{id}` | DELETE | Yes | Delete todo |
+
+## Todo API Notes
+
+- All `/api/todos` endpoints require a bearer token from `/api/auth/token`.
+- `GET /api/todos` supports `limit` (1-100, default 100) and `offset` (default 0); results are ordered by `created_at` descending.
+- `description` is trimmed, required, and capped at 500 characters; invalid payloads return 422.
+- Ownership is enforced: other users' todos return 403 (`todo_forbidden`); missing IDs return 404 (`todo_not_found`).
 
 ## Production Deployment
 
