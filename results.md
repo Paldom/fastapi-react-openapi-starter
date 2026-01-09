@@ -112,3 +112,55 @@
 ## Risks / follow-ups
 
 - None.
+
+## Deploy readiness (deploy)
+
+### Deliverables
+
+- Updated deploy readiness artifact: `specs/001-todo-list/deploy-readiness.md` (rollout plan, versioning/notes, checklist tweak).
+
+### Pipeline audit notes
+
+- No CI pipeline config found; local parity is `make ci` (backend + frontend checks) per `Makefile`.
+- Backend tests require Postgres; use `make dev-db` or an equivalent DB in CI.
+- Contract changes require `make openapi-export` and committing `openapi/openapi.json`.
+- If CI is added with GitHub Actions, consider `act` for local parity.
+
+### Rollback plan
+
+- App rollback: redeploy previous container image/tag; verify `/api/health/live` and `/api/health/ready`.
+- DB rollback: migration `0002_add_todos` can be downgraded to `0001_initial` (drops todos). Take a snapshot first.
+- If DB rollback is unsafe, disable todo routes via routing or feature flag while reverting app.
+
+### Verification steps
+
+- Health: `curl -fsS http://localhost:3000/api/health/live` and `/api/health/ready`.
+- Auth + todos CRUD smoke test: see `specs/001-todo-list/deploy-readiness.md`.
+
+### Commands executed
+
+- `ls`
+- `rg --files -g '.github/**' -g '.gitlab-ci.yml' -g 'azure-pipelines.yml' -g 'buildkite*' -g '.circleci/**' -g 'ci/**' -g '.sdlc/**'`
+- `cat AGENTS.md`
+- `cat specs/001-todo-list/spec.md`
+- `cat results.md`
+- `cat Makefile`
+- `cat docker-compose.yml`
+- `rg -n "health|ready|live|metrics|observability|logging" backend`
+- `cat backend/src/fastapi_react_openapi_starter/core/config.py`
+- `cat backend/src/fastapi_react_openapi_starter/main.py`
+- `cat backend/src/fastapi_react_openapi_starter/features/todos/router.py`
+- `rg -n "auth" backend/src/fastapi_react_openapi_starter/features -g 'router.py'`
+- `cat backend/src/fastapi_react_openapi_starter/features/auth/router.py`
+- `cat backend/src/fastapi_react_openapi_starter/features/users/router.py`
+- `cat backend/src/fastapi_react_openapi_starter/core/logging.py`
+- `cat backend/src/fastapi_react_openapi_starter/core/middleware.py`
+- `cat backend/alembic/versions/0002_add_todos.py`
+- `cat .env.example`
+- `cat Dockerfile`
+- `cat backend/Dockerfile`
+- `ls .sdlc`
+- `ls .specify/memory`
+- `ls specs/001-todo-list`
+- `cat specs/001-todo-list/deploy-readiness.md`
+- `rg -n "release readiness|release checklist|rollback plan|deploy readiness" -S .`
