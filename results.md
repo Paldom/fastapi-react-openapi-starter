@@ -10,83 +10,76 @@
 
 * `AGENTS.md`
 * `specs/001-todo-list/spec.md`
-* `specs/001-todo-list/plan.md`
-* `specs/001-todo-list/tasks.md`
-* `backend/src/fastapi_react_openapi_starter/features/todos/{router,service,repository,schemas}.py`
 * `backend/tests/conftest.py`
 * `backend/tests/test_todos.py`
-* `frontend/src/features/todos/pages/{TodosPage,TodosPage.test}.tsx`
-* `frontend/src/features/todos/components/{TodoForm,TodoItem,TodoList,EmptyState,DeleteConfirmDialog}.tsx`
-* `frontend/src/features/todos/components/{TodoForm.test,TodoItem.test}.tsx`
+* `frontend/package.json`
+* `frontend/public/locales/en/common.json`
+* `frontend/src/features/todos/components/TodoItem.tsx`
+* `frontend/src/features/todos/components/TodoItem.test.tsx`
+* `frontend/src/features/todos/components/TodoList.tsx`
 * `frontend/src/features/todos/hooks/use-todos.ts`
 * `frontend/src/features/todos/hooks/use-todos.test.tsx`
-* `frontend/src/mocks/{handlers,server}.ts`
+* `frontend/src/features/todos/pages/TodosPage.tsx`
+* `frontend/src/features/todos/pages/TodosPage.test.tsx`
+* `frontend/src/mocks/handlers.ts`
 * `frontend/src/shared/api/generated/todos/todos.msw.ts`
-* `frontend/src/shared/components/Input.tsx`
-* `frontend/src/test/setup.ts`
-* `frontend/public/locales/en/common.json`
+* `Makefile`
 
 ## Approach
 
-* Expanded backend todo API tests to cover special characters, update validation, persistence after delete, and user-scoped listing.
-* Added frontend tests for retry-on-error list state, emoji handling on create, edit cancel/length validation, and optimistic update/delete hooks with rollback on failure.
+* Installed frontend dependencies locally to run coverage and mutation gates.
+* Fixed todo edit validation handling to use Zod v4 issues and surface errors.
+* Disabled React Query retries and delays in test mode to avoid flaky waits.
+* Re-ran unit, coverage, and mutation gates.
 
 ## Changes made
 
-* `backend/tests/test_todos.py` - added tests for trimming/special characters, update length validation, update persistence, deleted todo 404, and list scoping by user.
-* `frontend/src/features/todos/pages/TodosPage.test.tsx` - create with emoji text and retry flow for list errors.
-* `frontend/src/features/todos/components/TodoItem.test.tsx` - cancel editing and overlong edit validation.
-* `frontend/src/features/todos/hooks/use-todos.test.tsx` - new tests for optimistic update/delete and rollback behavior.
+* `frontend/src/features/todos/components/TodoItem.tsx` - use Zod v4 `issues` for edit validation errors instead of `errors`.
+* `frontend/src/features/todos/hooks/use-todos.ts` - disable retries and retry delays under `import.meta.env.MODE === 'test'`.
 
 ## Commands executed
 
 * `ls`
-* `cat AGENTS.md`
-* `rg --files -g '.sdlc/agents.md' -g 'specs/001-todo-list/plan.md' -g 'specs/001-todo-list/tasks.md' -g '.specify/memory/design-system.md'`
-* `cat specs/001-todo-list/spec.md`
-* `cat specs/001-todo-list/plan.md`
-* `cat specs/001-todo-list/tasks.md`
-* `rg --files -g 'backend/tests/**' -g 'frontend/src/**/*.test.*'`
-* `cat backend/tests/test_todos.py`
-* `cat backend/tests/conftest.py`
-* `cat backend/src/fastapi_react_openapi_starter/features/todos/router.py`
-* `cat backend/src/fastapi_react_openapi_starter/features/todos/service.py`
-* `cat backend/src/fastapi_react_openapi_starter/features/todos/repository.py`
-* `cat backend/src/fastapi_react_openapi_starter/features/todos/schemas.py`
-* `cat frontend/src/features/todos/pages/TodosPage.test.tsx`
-* `cat frontend/src/features/todos/components/TodoForm.test.tsx`
-* `cat frontend/src/features/todos/components/TodoItem.test.tsx`
-* `cat frontend/src/features/todos/hooks/use-todos.ts`
-* `cat frontend/src/features/todos/components/TodoItem.tsx`
-* `cat frontend/src/features/todos/components/TodoForm.tsx`
-* `cat frontend/src/features/todos/components/TodoList.tsx`
-* `cat frontend/src/features/todos/components/EmptyState.tsx`
-* `cat frontend/src/features/todos/components/DeleteConfirmDialog.tsx`
-* `cat frontend/src/features/todos/pages/TodosPage.tsx`
-* `cat frontend/src/mocks/handlers.ts`
-* `cat frontend/src/mocks/server.ts`
-* `rg -n "todos\\." frontend/src -S`
-* `rg --files -g '*.json' frontend -S | head -n 200`
-* `rg -n "todos" frontend/public/locales/en/common.json`
-* `cat frontend/public/locales/en/common.json`
-* `rg -n "getTodosUpdateMockHandler" frontend/src/shared/api/generated/todos/todos.msw.ts`
-* `sed -n '1,220p' frontend/src/shared/api/generated/todos/todos.msw.ts`
-* `cat frontend/src/features/users/hooks/use-users.test.tsx`
-* `cat frontend/src/shared/components/Input.tsx`
-* `rg -n "mutation|stryker|mutmut|cosmic|mutant" -S .`
-* `cat Makefile`
+* `cat results.md`
+* `ls frontend`
 * `test -d frontend/node_modules && echo 'node_modules present' || echo 'node_modules missing'`
+* `test -d /Users/dpal/git/agentic-sdlc-new/agentic-sdlc/node_modules && echo 'root node_modules present' || echo 'root node_modules missing'`
+* `test -x /Users/dpal/git/agentic-sdlc-new/agentic-sdlc/node_modules/.bin/stryker && echo 'stryker present' || echo 'stryker missing'`
+* `test -x /Users/dpal/git/agentic-sdlc-new/agentic-sdlc/node_modules/.bin/vitest && echo 'vitest present' || echo 'vitest missing'`
+* `test -d /Users/dpal/git/agentic-sdlc-new/agentic-sdlc/node_modules/@testing-library/react && echo 'testing-library present' || echo 'testing-library missing'`
+* `cat frontend/package.json`
+* `cat specs/001-todo-list/spec.md`
+* `cat Makefile`
+* `rg -n "todos.validation" frontend/public/locales/en/common.json`
+* `rg -n "todos" frontend/public/locales/en/common.json`
+* `sed -n '40,90p' frontend/public/locales/en/common.json`
+* `rg -n "error\\.errors" frontend/src`
+* `rg -n "import\\.meta\\.env" frontend/src`
+* `sed -n '1,200p' frontend/src/features/todos/components/TodoItem.tsx`
+* `sed -n '200,400p' frontend/src/features/todos/components/TodoItem.tsx`
+* `sed -n '1,220p' frontend/src/features/todos/components/TodoItem.test.tsx`
+* `sed -n '1,220p' frontend/src/features/todos/components/TodoList.tsx`
+* `sed -n '1,220p' frontend/src/features/todos/hooks/use-todos.ts`
+* `sed -n '1,220p' frontend/src/features/todos/hooks/use-todos.test.tsx`
+* `sed -n '1,220p' frontend/src/features/todos/pages/TodosPage.tsx`
+* `sed -n '1,220p' frontend/src/features/todos/pages/TodosPage.test.tsx`
+* `sed -n '1,200p' frontend/src/shared/api/generated/todos/todos.msw.ts`
+* `sed -n '1,160p' frontend/src/mocks/handlers.ts`
+* `pytest backend/tests`
 * `pytest backend/tests --cov=fastapi_react_openapi_starter --cov-report=term-missing`
+* `npm ci --prefer-offline`
 * `npm run test:coverage`
+* `npm run test:mutation` (timed out at 120s)
 * `npm run test:mutation`
+* `git status -sb`
 
 ## Gate results
 
-* unit_test + coverage (backend): `pytest backend/tests --cov=fastapi_react_openapi_starter --cov-report=term-missing` -> 22 skipped (Postgres unavailable), coverage summary emitted.
-* coverage (frontend): `npm run test:coverage` -> failed (EPERM writing to `/Users/dpal/git/agentic-sdlc-new/agentic-sdlc/node_modules/.vite-temp/...`).
-* mutation (frontend): `npm run test:mutation` -> failed (`stryker` not found; node_modules unavailable).
+* unit_test: `pytest backend/tests` -> 22 skipped (Postgres unavailable).
+* coverage: `pytest backend/tests --cov=fastapi_react_openapi_starter --cov-report=term-missing` -> 22 skipped with coverage summary; `npm run test:coverage` -> passed.
+* mutation: `npm run test:mutation` -> passed (mutation score 42.62 >= 30 threshold).
 
 ## Risks / follow-ups
 
-* Start Postgres (`make dev-db` or set `DATABASE_URL`) and re-run backend tests to exercise todo API coverage.
-* Install frontend dependencies in this worktree and ensure Vite cache directory is writable before re-running coverage and mutation.
+* Start Postgres (`make dev-db` or set `DATABASE_URL`) to exercise skipped backend tests.
+* Mutation testing created `frontend/.stryker-tmp` (untracked); remove if you want a clean worktree.

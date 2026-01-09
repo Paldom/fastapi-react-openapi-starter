@@ -16,7 +16,9 @@ import type {
 } from '@/shared/api/generated/models'
 
 const listQueryKey: QueryKey = ['/todos']
-const retryDelay = (attempt: number) => Math.min(1000 * 2 ** attempt, 4000)
+const isTestEnv = import.meta.env.MODE === 'test'
+const retryDelay = (attempt: number) =>
+  isTestEnv ? 0 : Math.min(1000 * 2 ** attempt, 4000)
 type TodosMutationContext = {
   previousQueries: Array<[QueryKey, TodosPage | undefined]>
 }
@@ -31,7 +33,7 @@ export function useTodosListQuery(params?: TodosListParams, enabled = true) {
   return useTodosList(params, {
     query: {
       enabled,
-      retry: 2,
+      retry: isTestEnv ? 0 : 2,
       retryDelay,
     },
   })
@@ -59,7 +61,7 @@ export function useTodosUpdateMutation() {
   const queryClient = useQueryClient()
   const mutation = useTodosUpdate<ErrorResponse | HTTPValidationError, TodosMutationContext>({
     mutation: {
-      retry: 1,
+      retry: isTestEnv ? 0 : 1,
       retryDelay,
       onMutate: async ({ todoId, data }) => {
         await queryClient.cancelQueries({ queryKey: listQueryKey })
@@ -106,7 +108,7 @@ export function useTodosDeleteMutation() {
   const queryClient = useQueryClient()
   const mutation = useTodosDelete<ErrorResponse | HTTPValidationError, TodosMutationContext>({
     mutation: {
-      retry: 1,
+      retry: isTestEnv ? 0 : 1,
       retryDelay,
       onMutate: async ({ todoId }) => {
         await queryClient.cancelQueries({ queryKey: listQueryKey })

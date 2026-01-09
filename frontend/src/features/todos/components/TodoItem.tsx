@@ -63,7 +63,7 @@ export function TodoItem({ todo }: TodoItemProps) {
     const result = schema.safeParse(draft)
 
     if (!result.success) {
-      setEditError(result.error.errors[0]?.message ?? t('todos.validation.required'))
+      setEditError(result.error.issues[0]?.message ?? t('todos.validation.required'))
       return
     }
 
