@@ -4,7 +4,8 @@
   },
   "nav": {
     "health": "Health",
-    "users": "Users"
+    "users": "Users",
+    "todos": "Todos"
   },
   "health": {
     "title": "System health",
@@ -42,9 +43,38 @@
     },
     "currentEmail": "Current user: {{email}}"
   },
+  "todos": {
+    "title": "Todos",
+    "subtitle": "Track tasks and check them off as you go.",
+    "newTitle": "New todo",
+    "descriptionLabel": "Task description",
+    "descriptionPlaceholder": "What needs to get done?",
+    "create": "Add todo",
+    "creating": "Adding...",
+    "createError": "Failed to create todo. Please try again.",
+    "listError": "Unable to load todos.",
+    "emptyTitle": "No todos yet",
+    "emptyDescription": "Add your first task to get started.",
+    "markComplete": "Mark as complete",
+    "markIncomplete": "Mark as incomplete",
+    "edit": "Edit",
+    "editLabel": "Edit todo description",
+    "save": "Save",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "deleteTitle": "Delete todo?",
+    "deleteDescription": "This will permanently remove \"{{description}}\" from your list.",
+    "updateError": "Unable to update todo.",
+    "deleteError": "Unable to delete todo.",
+    "validation": {
+      "required": "Enter a todo description.",
+      "max": "Keep todos under 500 characters."
+    }
+  },
   "common": {
     "loading": "Loading...",
     "error": "An error occurred",
-    "retry": "Retry"
+    "retry": "Retry",
+    "cancel": "Cancel"
   }
 }
