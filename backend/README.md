@@ -3,7 +3,8 @@
 ## Run locally (recommended)
 1. Start Postgres:
    - `make dev-db`
-2. Create `.env` from `.env.example` at repo root.
+2. Copy `.env.example` to `.env` at repo root (used by Docker Compose).
+   If you want FastAPI to read it during `make dev-api`, copy it to `backend/.env` too.
 3. Install backend:
    - `pip install -e "backend[dev]"`
 4. Run migrations:

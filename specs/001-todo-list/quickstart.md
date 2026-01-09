@@ -6,8 +6,8 @@
 ## Prerequisites
 
 - Python 3.12+
-- Node.js 20+
-- PostgreSQL 15+
+- Node.js 24+
+- PostgreSQL 16+
 - Docker (optional, for database)
 
 ## Quick Start
@@ -19,36 +19,46 @@
 make dev-db
 
 # Or use existing PostgreSQL instance:
-# Set DATABASE_URL in backend/.env
+# Run with DATABASE_URL set, for example:
+# DATABASE_URL=postgresql+asyncpg://user:pass@localhost:5432/app make migrate-up
 ```
 
-### 2. Run Migrations
+### 2. Install Backend Dependencies
 
 ```bash
-cd backend
+pip install -e "backend[dev]"
+```
+
+### 3. Run Migrations
+
+```bash
 make migrate-up
 ```
 
-### 3. Start Backend
+### 4. Start Backend
 
 ```bash
-cd backend
-make dev
-# API available at http://localhost:8000
+make dev-api
+# API available at http://localhost:3000
+# Docs at http://localhost:3000/api/docs
 ```
 
-### 4. Start Frontend
+### 5. Start Frontend
 
 ```bash
 cd frontend
-npm install
+# For real API calls, set VITE_ENABLE_MOCKS=false and VITE_API_BASE_URL=http://localhost:3000/api
+cp .env.example .env
+# Then edit .env to disable mocks and point at the backend
+npm ci
 npm run dev
 # App available at http://localhost:5173
 ```
 
-### 5. Generate API Client (after backend changes)
+### 6. Generate API Client (after backend changes)
 
 ```bash
+make openapi-export
 cd frontend
 npm run api:gen
 ```
@@ -65,10 +75,22 @@ npm run api:gen
 
 ## Example API Usage
 
+### Authenticate (required for /api/todos)
+
+```bash
+curl -X POST http://localhost:3000/api/users \
+  -H "Content-Type: application/json" \
+  -d '{"email":"todo@example.com","password":"SuperSecret123"}'
+
+curl -X POST http://localhost:3000/api/auth/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=todo@example.com&password=SuperSecret123"
+```
+
 ### Create a Todo
 
 ```bash
-curl -X POST http://localhost:8000/api/todos \
+curl -X POST http://localhost:3000/api/todos \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{"description": "Buy groceries"}'
@@ -89,7 +111,7 @@ Response:
 ### List Todos
 
 ```bash
-curl http://localhost:8000/api/todos?limit=10&offset=0 \
+curl http://localhost:3000/api/todos?limit=10&offset=0 \
   -H "Authorization: Bearer <token>"
 ```
 
@@ -106,7 +128,7 @@ Response:
 ### Toggle Completion
 
 ```bash
-curl -X PATCH http://localhost:8000/api/todos/550e8400-e29b-41d4-a716-446655440000 \
+curl -X PATCH http://localhost:3000/api/todos/550e8400-e29b-41d4-a716-446655440000 \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{"is_completed": true}'
@@ -115,7 +137,7 @@ curl -X PATCH http://localhost:8000/api/todos/550e8400-e29b-41d4-a716-4466554400
 ### Delete a Todo
 
 ```bash
-curl -X DELETE http://localhost:8000/api/todos/550e8400-e29b-41d4-a716-446655440000 \
+curl -X DELETE http://localhost:3000/api/todos/550e8400-e29b-41d4-a716-446655440000 \
   -H "Authorization: Bearer <token>"
 # Returns 204 No Content
 ```
@@ -125,10 +147,8 @@ curl -X DELETE http://localhost:8000/api/todos/550e8400-e29b-41d4-a716-446655440
 ### Backend
 
 ```bash
-cd backend
-make test              # Run all tests
-make test:cov          # Run with coverage
-pytest tests/test_todos.py -v  # Run todo tests only
+make test              # Run all backend tests (DB required)
+pytest backend/tests/test_todos.py -v  # Run todo tests only
 ```
 
 ### Frontend
