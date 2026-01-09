@@ -34,6 +34,7 @@
 ## Changes made
 
 * `frontend/src/i18n.ts` - added `todos` and `nav.todos` keys plus `common.cancel` to the typed resources map.
+* No additional code changes in this improvement pass; refreshed `results.md` with new gate runs.
 
 ## Commands executed
 
@@ -98,6 +99,12 @@
 * `make lint` -> ok
 * `make typecheck` -> ok
 * `make security` -> ok
+* `make test` -> ok (9 skipped, DB unavailable)
+* `ls` -> ok
+* `cat results.md` -> ok
+* `cat Makefile` -> ok
+* `rg -n "schema_lint|schema-lint|schemalint" -S .` -> ok (no matches)
+* `make lint` -> ok
 * `make test` -> ok (9 skipped, DB unavailable)
 
 ## Gate results
